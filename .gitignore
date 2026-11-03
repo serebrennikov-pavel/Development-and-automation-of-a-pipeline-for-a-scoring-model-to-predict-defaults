@@ -10,14 +10,8 @@ __pycache__/
 .venv/
 venv/
 
-# Data & models (versioned by DVC, not git)
-data/raw/*
-!data/raw/.gitkeep
-!data/raw/*.dvc
-data/processed/*
-!data/processed/.gitkeep
-models/*
-!models/.gitkeep
+# Data & models (versioned by DVC via its own .gitignore files)
+reports/experiment_summary.csv
 
 # MLflow
 mlruns/

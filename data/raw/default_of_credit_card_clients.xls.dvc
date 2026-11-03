@@ -1,0 +1,5 @@
+outs:
+- md5: 25a64500f543274fd6c9db905bfeb968
+  size: 5539328
+  hash: md5
+  path: default_of_credit_card_clients.xls

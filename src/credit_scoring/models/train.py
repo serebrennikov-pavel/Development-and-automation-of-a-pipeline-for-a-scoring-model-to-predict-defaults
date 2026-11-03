@@ -204,7 +204,7 @@ def train_model(
     grid = param_grid or DEFAULT_PARAM_GRIDS.get(model_type)
     estimator = build_search(pipeline, search, grid, model_type, random_state, n_iter)
 
-    uri = tracking_uri or (PROJECT_ROOT / "mlruns").as_uri()
+    uri = tracking_uri or f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}"
     mlflow.set_tracking_uri(uri)
     mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
     run_name = run_name or f"{model_type}_{search}"
@@ -241,7 +241,11 @@ def train_model(
             title=f"ROC curve — {run_name}",
         )
         mlflow.log_artifact(str(roc_path))
-        mlflow.sklearn.log_model(best_model, artifact_path="model")
+        mlflow.sklearn.log_model(
+            best_model,
+            name="model",
+            serialization_format=mlflow.sklearn.SERIALIZATION_FORMAT_CLOUDPICKLE,
+        )
 
         print(f"[{run_name}] " + " ".join(f"{k}={v:.4f}" for k, v in metrics.items()))
         return TrainResult(best_model, metrics, best_params, run.info.run_id)

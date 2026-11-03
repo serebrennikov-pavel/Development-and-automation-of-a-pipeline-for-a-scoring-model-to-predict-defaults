@@ -1,0 +1,29 @@
+stages:
+  prepare:
+    cmd: python -m credit_scoring.data.make_dataset data/raw/default_of_credit_card_clients.xls data/processed/credit_card_clients.csv
+    deps:
+      - data/raw/default_of_credit_card_clients.xls
+      - src/credit_scoring/data/make_dataset.py
+    outs:
+      - data/processed/credit_card_clients.csv
+
+  validate:
+    cmd: python -m credit_scoring.data.validation data/processed/credit_card_clients.csv
+    deps:
+      - data/processed/credit_card_clients.csv
+      - src/credit_scoring/data/validation.py
+
+  train:
+    cmd: python -m credit_scoring.models.train --params params.yaml --data data/processed/credit_card_clients.csv
+    deps:
+      - data/processed/credit_card_clients.csv
+      - src/credit_scoring/models/train.py
+      - src/credit_scoring/models/metrics.py
+      - src/credit_scoring/features/build_features.py
+    params:
+      - train
+    outs:
+      - models/model.joblib
+    metrics:
+      - models/metrics.json:
+          cache: false
