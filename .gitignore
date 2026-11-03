@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Data & models (versioned by DVC, not git)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*.dvc
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Generated reports
+reports/drift_report.json
+reports/figures/*.png
+!reports/figures/.gitkeep
+
+# IDE / tooling
+.idea/
+.claude/
+.ipynb_checkpoints/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# DVC local state
+.dvc/config.local
+.dvc/tmp
+.dvc/cache
