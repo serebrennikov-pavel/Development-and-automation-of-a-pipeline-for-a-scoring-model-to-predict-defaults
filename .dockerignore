@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+venv
+.idea
+.claude
+.pytest_cache
+.dvc
+data
+mlruns
+notebooks
+reports
+tests
+*.md
+*.ps1
