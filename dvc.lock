@@ -11,8 +11,8 @@ stages:
       size: 5539328
     - path: src/credit_scoring/data/make_dataset.py
       hash: md5
-      md5: 1bd3f149a8be8f168885f0a75b3ccef4
-      size: 2563
+      md5: 2119a183dbe5b482b81b3d0d1572ffe7
+      size: 3211
     outs:
     - path: data/processed/credit_card_clients.csv
       hash: md5
@@ -28,8 +28,8 @@ stages:
       size: 2894759
     - path: src/credit_scoring/data/validation.py
       hash: md5
-      md5: 217d3b2c8f3e98c0bf170a751672215f
-      size: 2770
+      md5: 30142c6df52423bb502b5d6f6e1b6d47
+      size: 3456
   train:
     cmd: python -m credit_scoring.models.train --params params.yaml --data 
       data/processed/credit_card_clients.csv
@@ -40,16 +40,16 @@ stages:
       size: 2894759
     - path: src/credit_scoring/features/build_features.py
       hash: md5
-      md5: 8371c91456b85aa0886ce6dee27e2069
-      size: 3703
+      md5: cd57d1543e39490f57eee1417e73e0f0
+      size: 4501
     - path: src/credit_scoring/models/metrics.py
       hash: md5
-      md5: b1a6640253cffc211e1cd781d9747904
-      size: 1853
+      md5: 9464b17a683afbdc1ac207daf0ba5056
+      size: 2047
     - path: src/credit_scoring/models/train.py
       hash: md5
-      md5: a701b0b8ce92ed7a23f6ccd6bc15e41f
-      size: 9937
+      md5: 27d3580be11c9eabc7256445913c8e60
+      size: 10850
     params:
       params.yaml:
         train:

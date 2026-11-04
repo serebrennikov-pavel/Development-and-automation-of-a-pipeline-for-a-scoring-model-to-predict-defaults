@@ -1,1 +1,1 @@
-"""Model training, evaluation and inference subpackage."""
+"""Подпакет обучения, оценки качества и инференса моделей."""

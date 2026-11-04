@@ -1,4 +1,4 @@
-"""Tests for the inference helpers."""
+"""Тесты вспомогательных функций инференса модели."""
 
 import numpy as np
 import pytest
@@ -60,7 +60,7 @@ def test_predict_proba_df_matches_row_count(fitted_model, valid_df):
 def test_high_risk_client_scores_higher(fitted_model, valid_df):
     from credit_scoring.features.build_features import MODEL_FEATURES, build_features
 
-    # A model fitted on data where overdue clients always default
+    # Обучаем модель на данных, где клиенты с просрочкой всегда уходят в дефолт
     df = valid_df.copy()
     df["default"] = (df["PAY_0"] >= 2).astype(int)
     featured = build_features(df)

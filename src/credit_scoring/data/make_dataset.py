@@ -1,14 +1,14 @@
-"""Load the raw UCI .xls file and produce a cleaned dataset.
+"""Загрузка сырого файла UCI .xls и формирование очищенного датасета.
 
-Cleaning steps:
-  * skip the first Excel row, which is a grouped title (header=1);
-  * normalise column names ('default payment next month' -> 'default');
-  * drop exact duplicate rows (ignoring the client ID);
-  * cast numeric columns to proper dtypes;
-  * merge rare/undocumented category codes:
-    EDUCATION {0, 5, 6} -> 4 ('others'), MARRIAGE 0 -> 3 ('others').
+Этапы очистки:
+  * пропуск первой строки Excel, содержащей групповые заголовки (header=1);
+  * нормализация имён столбцов ('default payment next month' -> 'default');
+  * удаление полных дубликатов строк (без учёта идентификатора клиента ID);
+  * приведение числовых столбцов к корректным типам;
+  * объединение редких/недокументированных кодов категорий:
+    EDUCATION {0, 5, 6} -> 4 ('прочее'), MARRIAGE 0 -> 3 ('прочее').
 
-Usage:
+Использование:
     python -m credit_scoring.data.make_dataset [RAW_PATH] [OUTPUT_PATH]
 """
 
@@ -26,18 +26,18 @@ from credit_scoring.config import (
 
 RENAME_MAP = {"default payment next month": TARGET_COLUMN}
 
-# Undocumented/rare category codes merged into the "others" bucket.
+# Недокументированные и редкие коды категорий объединяются в категорию «прочее».
 EDUCATION_OTHER = {0, 5, 6}
 MARRIAGE_OTHER = {0}
 
 
 def load_raw_data(raw_path: Path | str = RAW_DATA_FILE) -> pd.DataFrame:
-    """Read the original Excel file (the real header is the second row)."""
+    """Читает исходный файл Excel (настоящая шапка таблицы находится во второй строке)."""
     return pd.read_excel(raw_path, header=1, engine="calamine")
 
 
 def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
-    """Return a cleaned copy of the raw dataframe."""
+    """Возвращает очищенную копию исходного датафрейма."""
     df = df.rename(columns=RENAME_MAP).copy()
     df = df.drop_duplicates(subset=[c for c in df.columns if c != "ID"]).reset_index(drop=True)
 
@@ -52,7 +52,7 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
 def make_dataset(
     raw_path: Path | str = RAW_DATA_FILE, output_path: Path | str = PROCESSED_DATA_FILE
 ) -> Path:
-    """Run the full raw -> processed transformation and persist the result."""
+    """Выполняет полное преобразование raw -> processed и сохраняет результат в CSV."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df = clean_dataset(load_raw_data(raw_path))

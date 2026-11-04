@@ -3,8 +3,8 @@
 Сквозной (end-to-end) автоматизированный MLOps-пайплайн разработки, валидации данных, логирования экспериментов, версионирования данных и моделей, тестирования (CI), контейнеризации (FastAPI + Docker) и мониторинга дрейфа для задачи кредитного скоринга (**Probability of Default, PD**).
 
 - **Домен:** финансы / кредитный скоринг.
-- **Датасет:** [Default of Credit Card Clients Dataset (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) — 30 000 записей (после удаления полных дубликатов: **29 965** клиентов, 25 столбцов).
-- **Целевая переменная:** `default` (`default.payment.next.month`) — бинарный признак дефолта в следующем месяце (`1` — дефолт, 22.12%; `0` — нет дефолта, 77.88%).
+- **Датасет:** [Default of Credit Card Clients Dataset (UCI Machine Learning Repository)](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) - 30 000 записей (после удаления полных дубликатов: **29 965** клиентов, 25 столбцов).
+- **Целевая переменная:** `default` (`default.payment.next.month`) - бинарный признак дефолта в следующем месяце (`1` - дефолт, 22.12%; `0` - нет дефолта, 77.88%).
 
 ---
 
@@ -226,9 +226,9 @@ curl -X POST "http://localhost:8000/predict" \
 ## Мониторинг и обнаружение дрейфа (PSI)
 
 Скрипт `monitoring/simulate_drift.py` имитирует поступление батчей новых данных из отложенной выборки, отправляет их в API (или оценивает локальной моделью) и рассчитывает **Population Stability Index (PSI)** для распределения вероятностей дефолта (`score_psi`) и ключевых признаков (`LIMIT_BAL`, `AGE`, `PAY_0`, `UTILIZATION_mean`, `DELINQUENCY_COUNT`) относительно обучающей выборки:
-- `PSI < 0.10` — дрейфа нет (`OK`);
-- `0.10 <= PSI < 0.25` — умеренный дрейф (`MODERATE drift`);
-- `PSI >= 0.25` — существенный дрейф (`SIGNIFICANT drift`, требуется переобучение модели).
+- `PSI < 0.10` - дрейфа нет (`OK`);
+- `0.10 <= PSI < 0.25` - умеренный дрейф (`MODERATE drift`);
+- `PSI >= 0.25` - существенный дрейф (`SIGNIFICANT drift`, требуется переобучение модели).
 
 ```powershell
 # Мониторинг на обычных тестовых батчах (PSI ~ 0.01–0.03, дрейфа нет)
@@ -242,13 +242,3 @@ python monitoring/simulate_drift.py --batches 3 --batch-size 500 --inject-drift
 ```
 
 Отчёт сохраняется в `reports/drift_report.json`.
-
----
-
-## Публикация репозитория на GitHub
-
-```powershell
-git remote add origin https://github.com/<ваш-аккаунт>/<имя-репозитория>.git
-git branch -M main
-git push -u origin main
-```

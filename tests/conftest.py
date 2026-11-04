@@ -1,4 +1,4 @@
-"""Shared pytest fixtures."""
+"""Общие фикстуры pytest для всех тестовых модулей."""
 
 import numpy as np
 import pandas as pd
@@ -15,7 +15,7 @@ RNG = np.random.default_rng(42)
 
 
 def make_valid_rows(n: int = 50) -> pd.DataFrame:
-    """Generate a small dataframe that satisfies the validation schema."""
+    """Генерирует небольшой датафрейм, удовлетворяющий всем правилам схемы валидации."""
     data = {
         "ID": np.arange(1, n + 1),
         "LIMIT_BAL": RNG.integers(10_000, 500_000, n),
@@ -36,5 +36,5 @@ def make_valid_rows(n: int = 50) -> pd.DataFrame:
 
 @pytest.fixture()
 def valid_df() -> pd.DataFrame:
-    """A schema-valid dataframe of synthetic clients."""
+    """Валидный по схеме Pandera датафрейм с синтетическими данными клиентов."""
     return make_valid_rows()

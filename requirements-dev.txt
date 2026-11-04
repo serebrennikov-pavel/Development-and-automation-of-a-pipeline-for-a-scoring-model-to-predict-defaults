@@ -1,12 +1,12 @@
 -r requirements.txt
 
-# Testing & code quality
+# Тестирование и контроль качества кода
 pytest==9.2.0
 black==26.10.1
 flake8
 httpx==0.28.1
 
-# Notebooks
+# Работа с Jupyter-ноутбуками
 jupyter
 nbclient
 nbformat

@@ -1,4 +1,4 @@
-"""API tests: /health and /predict via the FastAPI TestClient."""
+"""Интеграционные тесты REST API: проверка /health и /predict через FastAPI TestClient."""
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,14 +34,17 @@ RAW_PAYLOAD = {
 
 @pytest.fixture()
 def client(tmp_path, valid_df, monkeypatch):
-    """TestClient with a tiny model trained on synthetic data."""
+    """Клиент TestClient с небольшой моделью, обученной на синтетических данных."""
     from credit_scoring.features.build_features import MODEL_FEATURES, build_features
 
     featured = build_features(valid_df)
     pipeline = build_pipeline("logistic", random_state=0)
     pipeline.fit(featured[MODEL_FEATURES], featured["default"])
     model_path = export_model(
-        pipeline, {"roc_auc": 0.5}, tmp_path / "model.joblib", tmp_path / "metrics.json"
+        pipeline,
+        {"roc_auc": 0.5},
+        tmp_path / "model.joblib",
+        tmp_path / "metrics.json",
     )
     monkeypatch.setenv("MODEL_PATH", str(model_path))
 

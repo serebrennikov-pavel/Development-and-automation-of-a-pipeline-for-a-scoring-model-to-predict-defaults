@@ -1,15 +1,15 @@
-"""Simulate production traffic and measure data/score drift with PSI.
+"""Симуляция продакшн-трафика и мониторинг дрейфа данных/предсказаний с помощью PSI.
 
-Batches of 'new' clients are sampled from the held-out test set and scored
-(either through the running FastAPI service or directly via the local model).
-The Population Stability Index (PSI) is computed for the model score and key
-features against the training reference:
+Батчи «новых» клиентов сэмплируются из отложенной тестовой выборки и оцениваются
+моделью (через запущенный FastAPI-сервис или напрямую локальным пайплайном).
+Индекс стабильности популяции (Population Stability Index, PSI) вычисляется для
+распределения вероятностей дефолта и ключевых признаков относительно обучающей выборки:
 
-    PSI < 0.1   -> no significant drift
-    0.1 <= PSI < 0.25 -> moderate drift (investigate)
-    PSI >= 0.25 -> significant drift (retrain)
+    PSI < 0.10        -> существенного дрейфа нет
+    0.10 <= PSI < 0.25 -> умеренный дрейф (требуется наблюдение)
+    PSI >= 0.25       -> существенный дрейф (рекомендуется переобучение модели)
 
-Usage:
+Использование:
     python monitoring/simulate_drift.py [--api-url URL] [--batches 5]
                                         [--batch-size 500] [--inject-drift]
 """
@@ -39,18 +39,18 @@ from credit_scoring.models.train import split_data  # noqa: E402
 PSI_BINS = 10
 EPSILON = 1e-6
 
-# Features watched by the monitoring job (engineered + raw).
+# Признаки, отслеживаемые задачей мониторинга (сконструированные и исходные).
 MONITORED_FEATURES = ["LIMIT_BAL", "AGE", "PAY_0", "UTILIZATION_mean", "DELINQUENCY_COUNT"]
 
 
 def population_stability_index(
     expected: np.ndarray, actual: np.ndarray, bins: int = PSI_BINS
 ) -> float:
-    """PSI between a reference (expected) and a new (actual) sample."""
+    """Рассчитывает индекс PSI между эталонной (expected) и новой (actual) выборками."""
     expected = np.asarray(expected, dtype=float)
     actual = np.asarray(actual, dtype=float)
     quantiles = np.unique(np.quantile(expected, np.linspace(0, 1, bins + 1)))
-    if len(quantiles) < 3:  # constant reference -> fall back to fixed range
+    if len(quantiles) < 3:  # если эталон почти константный — равномерная сетка корзин
         quantiles = np.linspace(expected.min() - 1, expected.max() + 1, bins + 1)
     quantiles[0], quantiles[-1] = -np.inf, np.inf
     expected_counts = np.histogram(expected, bins=quantiles)[0] / len(expected)
@@ -63,7 +63,7 @@ def population_stability_index(
 
 
 def classify_psi(value: float) -> str:
-    """Map a PSI value to a drift verdict."""
+    """Сопоставляет численное значение PSI с текстовым вердиктом о наличии дрейфа."""
     if value < 0.1:
         return "OK (no significant drift)"
     if value < 0.25:
@@ -72,7 +72,7 @@ def classify_psi(value: float) -> str:
 
 
 def inject_drift(batch: pd.DataFrame, random_state: int = RANDOM_STATE) -> pd.DataFrame:
-    """Artificially shift key features to demonstrate drift detection."""
+    """Искусственно сдвигает ключевые признаки для демонстрации обнаружения дрейфа."""
     drifted = batch.copy()
     drifted["LIMIT_BAL"] = (drifted["LIMIT_BAL"] * 1.5).round(0)
     drifted["AGE"] = drifted["AGE"] + 10
@@ -81,7 +81,7 @@ def inject_drift(batch: pd.DataFrame, random_state: int = RANDOM_STATE) -> pd.Da
 
 
 def score_batch(api_url: str | None, model, batch: pd.DataFrame) -> np.ndarray:
-    """Score a batch through the HTTP API when given, else locally."""
+    """Оценивает батч клиентов через HTTP API (если задан URL) либо локальной моделью."""
     if api_url:
         response = requests.post(
             f"{api_url.rstrip('/')}/predict/batch",
@@ -100,7 +100,7 @@ def run_monitoring(
     inject: bool = False,
     output_path: Path | str = REPORTS_DIR / "drift_report.json",
 ) -> dict:
-    """Simulate traffic, compute PSI per feature and score, persist a report."""
+    """Симулирует поток данных, рассчитывает PSI по скору и признакам и сохраняет отчёт."""
     from credit_scoring.features.build_features import build_features
 
     df = pd.read_csv(PROCESSED_DATA_FILE)
@@ -169,10 +169,14 @@ def run_monitoring(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--api-url", default=None, help="e.g. http://localhost:8000")
+    parser.add_argument("--api-url", default=None, help="Например, http://localhost:8000")
     parser.add_argument("--batches", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=500)
-    parser.add_argument("--inject-drift", action="store_true", help="shift features to force drift")
+    parser.add_argument(
+        "--inject-drift",
+        action="store_true",
+        help="Искусственно сдвинуть признаки для демонстрации обнаружения дрейфа",
+    )
     args = parser.parse_args(argv)
     run_monitoring(args.api_url, args.batches, args.batch_size, args.inject_drift)
 

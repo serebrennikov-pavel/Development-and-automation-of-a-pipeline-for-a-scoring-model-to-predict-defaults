@@ -1,3 +1,3 @@
-"""Credit scoring PD-model: automated end-to-end ML pipeline."""
+"""Пакет скоринговой PD-модели: автоматизированный сквозной ML-пайплайн."""
 
 __version__ = "1.0.0"

@@ -1,4 +1,4 @@
-# Python
+# Кэши и байткод Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -6,32 +6,31 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Virtual environment
+# Виртуальное окружение
 .venv/
 venv/
 
-# Data & models (versioned by DVC via its own .gitignore files)
+# Данные и модели (версионируются через DVC и его собственные файлы .gitignore)
 reports/experiment_summary.csv
 
-# MLflow
+# Локальное хранилище и артефакты MLflow
 mlruns/
 mlflow.db
 
-# Generated reports
+# Генерируемые отчёты и графики
 reports/drift_report.json
 reports/figures/*.png
 !reports/figures/.gitkeep
 
-# IDE / tooling
+# Служебные файлы IDE и инструментов
 .idea/
-.claude/
 .ipynb_checkpoints/
 
-# OS
+# Файлы операционной системы
 Thumbs.db
 .DS_Store
 
-# DVC local state
+# Локальное состояние и кэш DVC
 .dvc/config.local
 .dvc/tmp
 .dvc/cache

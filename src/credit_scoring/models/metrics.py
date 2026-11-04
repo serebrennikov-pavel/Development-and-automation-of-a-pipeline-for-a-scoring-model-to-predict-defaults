@@ -1,10 +1,10 @@
-"""Binary-classification metrics and ROC-curve plotting for the PD model."""
+"""Метрики бинарной классификации и построение ROC-кривой для PD-модели."""
 
 from pathlib import Path
 
 import matplotlib
 
-matplotlib.use("Agg")  # headless environment
+matplotlib.use("Agg")  # безголовый режим рендеринга для серверов и CI
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -22,7 +22,7 @@ from credit_scoring.config import FIGURES_DIR
 def compute_metrics(
     y_true: np.ndarray, y_proba: np.ndarray, threshold: float = 0.5
 ) -> dict[str, float]:
-    """Compute ROC-AUC, Precision, Recall and F1 for default probabilities."""
+    """Вычисляет ROC-AUC, Precision, Recall и F1 по вероятностям дефолта."""
     y_pred = (np.asarray(y_proba) >= threshold).astype(int)
     return {
         "roc_auc": float(roc_auc_score(y_true, y_proba)),
@@ -38,7 +38,7 @@ def plot_roc_curve(
     output_path: Path | str = FIGURES_DIR / "roc_curve.png",
     title: str = "ROC curve (test set)",
 ) -> Path:
-    """Plot the ROC curve and save it to *output_path*."""
+    """Строит график ROC-кривой и сохраняет его в файл *output_path*."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 

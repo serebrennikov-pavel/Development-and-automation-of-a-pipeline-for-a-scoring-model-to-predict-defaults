@@ -1,1 +1,1 @@
-"""Feature engineering subpackage."""
+"""Подпакет конструирования признаков (Feature Engineering)."""

@@ -1,10 +1,9 @@
-"""Download the 'Default of Credit Card Clients' dataset from UCI ML Repository.
+"""Скачивание датасета 'Default of Credit Card Clients' из репозитория UCI ML.
 
-Kaggle mirrors require authentication, so the script uses the public UCI links.
-The primary URL serves the original .xls file; a zipped mirror is kept as a
-fallback.
+Зеркала на Kaggle требуют авторизации, поэтому скрипт использует публичные ссылки UCI.
+Основной URL отдаёт оригинальный файл .xls; архив .zip сохранён как резервный вариант.
 
-Usage:
+Использование:
     python -m credit_scoring.data.download [--output PATH] [--url URL]
 """
 
@@ -23,12 +22,12 @@ UCI_XLS_URL = (
 )
 UCI_ZIP_URL = "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
 
-CHUNK_SIZE = 1 << 16  # 64 KiB
+CHUNK_SIZE = 1 << 16  # 64 КиБ
 TIMEOUT_SECONDS = 300
 
 
 def download_file(url: str, dest: Path, timeout: int = TIMEOUT_SECONDS) -> Path:
-    """Stream-download *url* into *dest*, creating parent directories."""
+    """Потоково скачивает файл по *url* в *dest*, создавая родительские директории."""
     dest = Path(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with requests.get(url, stream=True, timeout=timeout) as response:
@@ -40,9 +39,9 @@ def download_file(url: str, dest: Path, timeout: int = TIMEOUT_SECONDS) -> Path:
 
 
 def download_dataset(output: Path = RAW_DATA_FILE, url: str = UCI_XLS_URL) -> Path:
-    """Download the raw dataset to *output* (default: data/raw/...).
+    """Скачивает сырой датасет в *output* (по умолчанию: data/raw/...).
 
-    Falls back to the zipped UCI mirror when the primary URL fails.
+    При недоступности основного URL переключается на резервное ZIP-зеркало UCI.
     """
     output = Path(output)
     try:
@@ -66,8 +65,8 @@ def download_dataset(output: Path = RAW_DATA_FILE, url: str = UCI_XLS_URL) -> Pa
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=RAW_DATA_FILE, help="Destination .xls path")
-    parser.add_argument("--url", default=UCI_XLS_URL, help="Override the download URL")
+    parser.add_argument("--output", type=Path, default=RAW_DATA_FILE, help="Путь сохранения .xls")
+    parser.add_argument("--url", default=UCI_XLS_URL, help="Переопределить URL загрузки")
     args = parser.parse_args(argv)
     download_dataset(output=args.output, url=args.url)
 

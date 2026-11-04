@@ -1,12 +1,12 @@
-"""Run the experiment series (>= 5 MLflow runs) and pick the best model.
+"""Запуск серии экспериментов (>= 5 прогонов в MLflow) и выбор лучшей модели.
 
-Configurations: logistic regression baseline, logistic + GridSearchCV,
-gradient boosting + RandomizedSearchCV, XGBoost + RandomizedSearchCV,
-LightGBM + RandomizedSearchCV. Every run logs parameters, metrics, the ROC
-curve and the serialised model to MLflow; the best run (by test ROC-AUC) is
-exported to models/ for the DVC pipeline and the Docker image.
+Конфигурации: базовая логистическая регрессия, логистическая регрессия + GridSearchCV,
+градиентный бустинг + RandomizedSearchCV, XGBoost + RandomizedSearchCV,
+LightGBM + RandomizedSearchCV. Каждый запуск логирует параметры, метрики,
+график ROC-кривой и сериализованную модель в MLflow; лучшая модель (по ROC-AUC
+на тестовой выборке) экспортируется в папку models/ для DVC и Docker-образа.
 
-Usage:
+Использование:
     python -m credit_scoring.models.run_experiments [--data CSV] [--n-iter 8]
 """
 
@@ -63,7 +63,7 @@ def run_experiments(
     test_size: float = TEST_SIZE,
     random_state: int = RANDOM_STATE,
 ) -> pd.DataFrame:
-    """Execute all experiment configurations; return a summary dataframe."""
+    """Выполняет все конфигурации экспериментов и возвращает сводную таблицу метрик."""
     df = pd.read_csv(data_path)
     rows = []
     results = {}

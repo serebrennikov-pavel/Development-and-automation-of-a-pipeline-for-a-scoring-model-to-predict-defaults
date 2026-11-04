@@ -1,4 +1,4 @@
-"""Tests for the Pandera validation suite (incoming-data contract)."""
+"""Тесты набора правил валидации Pandera (контракт для входящих данных)."""
 
 import pandera.errors
 import pytest
@@ -21,21 +21,21 @@ def test_null_values_are_rejected(valid_df):
 
 def test_out_of_range_age_is_rejected(valid_df):
     broken = valid_df.copy()
-    broken.loc[1, "AGE"] = 5  # below the 18-year business minimum
+    broken.loc[1, "AGE"] = 5  # ниже минимального бизнес-порога 18 лет
     with pytest.raises(pandera.errors.SchemaErrors):
         validate_dataset(broken)
 
 
 def test_unknown_education_code_is_rejected(valid_df):
     broken = valid_df.copy()
-    broken.loc[2, "EDUCATION"] = 9  # undocumented category
+    broken.loc[2, "EDUCATION"] = 9  # недокументированный код категории
     with pytest.raises(pandera.errors.SchemaErrors):
         validate_dataset(broken)
 
 
 def test_invalid_target_is_rejected(valid_df):
     broken = valid_df.copy()
-    broken.loc[3, TARGET_COLUMN] = 2  # only 0/1 are legitimate
+    broken.loc[3, TARGET_COLUMN] = 2  # допустимы только значения 0 и 1
     with pytest.raises(pandera.errors.SchemaErrors):
         validate_dataset(broken)
 

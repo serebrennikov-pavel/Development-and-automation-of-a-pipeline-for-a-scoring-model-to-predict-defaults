@@ -1,11 +1,11 @@
-"""Train the PD model: sklearn pipeline, hyperparameter search, MLflow logging.
+"""Обучение PD-модели: sklearn-пайплайн, подбор гиперпараметров и логирование в MLflow.
 
-This module is the 'train' stage of the DVC pipeline. Hyperparameters come
-from params.yaml (tracked by DVC); metrics, artefacts and the model itself are
-logged to MLflow Tracking, and the fitted pipeline is exported to
-models/model.joblib for DVC/Docker.
+Этот модуль реализует стадию 'train' DVC-пайплайна. Гиперпараметры считываются
+из params.yaml (отслеживается DVC); метрики, артефакты и сама модель логируются
+в MLflow Tracking, а обученный пайплайн экспортируется в models/model.joblib
+для использования в DVC и Docker-образе.
 
-Usage:
+Использование:
     python -m credit_scoring.models.train [--params params.yaml] [--data CSV]
 """
 
@@ -72,7 +72,7 @@ DEFAULT_PARAM_GRIDS: dict[str, dict] = {
 
 @dataclass
 class TrainResult:
-    """Outcome of a single training run."""
+    """Результат одного прогона обучения модели."""
 
     model: Pipeline
     metrics: dict[str, float]
@@ -81,7 +81,7 @@ class TrainResult:
 
 
 def load_params(params_path: Path | str = PARAMS_FILE) -> dict:
-    """Load the 'train' section of params.yaml (tracked by DVC)."""
+    """Загружает секцию 'train' из файла params.yaml (отслеживается DVC)."""
     with open(params_path, encoding="utf-8") as file:
         params = yaml.safe_load(file)
     return params.get("train", {})
@@ -92,7 +92,7 @@ def split_data(
     test_size: float = TEST_SIZE,
     random_state: int = RANDOM_STATE,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
-    """Stratified train/test split on the feature-engineered dataframe."""
+    """Стратифицированное разбиение на train/test после расчёта новых признаков."""
     featured = build_features(df)
     X = featured[ENGINEERED_NUMERIC_FEATURES + CATEGORICAL_FEATURES]
     y = featured[TARGET_COLUMN]
@@ -103,7 +103,7 @@ def build_preprocessor(
     numeric_features: list[str] | None = None,
     categorical_features: list[str] | None = None,
 ) -> ColumnTransformer:
-    """ColumnTransformer: median-impute+scale numerics, impute+one-hot categoricals."""
+    """ColumnTransformer: медианный импьютер + скейлер для чисел, импьютер + OneHot для категорий."""
     numeric_features = numeric_features or ENGINEERED_NUMERIC_FEATURES
     categorical_features = categorical_features or CATEGORICAL_FEATURES
     numeric_pipeline = Pipeline(
@@ -126,7 +126,7 @@ def build_preprocessor(
 def build_estimator(
     model_type: str, random_state: int = RANDOM_STATE, scale_pos_weight: float | None = None
 ):
-    """Instantiate the classifier for *model_type*."""
+    """Создаёт экземпляр классификатора для заданного типа модели *model_type*."""
     if model_type == "logistic":
         return LogisticRegression(max_iter=2000, random_state=random_state)
     if model_type == "gboost":
@@ -149,7 +149,7 @@ def build_estimator(
 def build_pipeline(
     model_type: str, random_state: int = RANDOM_STATE, **estimator_kwargs
 ) -> Pipeline:
-    """Full sklearn pipeline: preprocessing + classifier."""
+    """Собирает полный sklearn-пайплайн: предобработка признаков + классификатор."""
     return Pipeline(
         steps=[
             ("preprocessor", build_preprocessor()),
@@ -166,7 +166,7 @@ def build_search(
     random_state: int = RANDOM_STATE,
     n_iter: int = 8,
 ):
-    """Wrap the pipeline in Grid/Randomized search; 'none' returns the pipeline."""
+    """Оборачивает пайплайн в GridSearchCV или RandomizedSearchCV; при 'none' возвращает сам пайплайн."""
     if search == "none" or not param_grid:
         return pipeline
     prefixed = {f"model__{key}": value for key, value in param_grid.items()}
@@ -196,7 +196,7 @@ def train_model(
     run_name: str | None = None,
     tracking_uri: str | None = None,
 ) -> TrainResult:
-    """Train one model configuration and log everything to MLflow."""
+    """Обучает одну конфигурацию модели и логирует параметры, метрики и артефакты в MLflow."""
     X_train, X_test, y_train, y_test = split_data(df, test_size, random_state)
     scale_pos_weight = float((y_train == 0).sum() / max((y_train == 1).sum(), 1))
 
@@ -257,7 +257,7 @@ def export_model(
     model_path: Path | str = MODEL_FILE,
     metrics_path: Path | str = METRICS_FILE,
 ) -> Path:
-    """Persist the fitted pipeline (joblib) and its metrics (json)."""
+    """Сохраняет обученный пайплайн (joblib) и его метрики качества (json) на диск."""
     model_path = Path(model_path)
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
@@ -269,8 +269,8 @@ def export_model(
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--params", default=str(PARAMS_FILE), help="Path to params.yaml")
-    parser.add_argument("--data", default=str(PROCESSED_DATA_FILE), help="Processed CSV path")
+    parser.add_argument("--params", default=str(PARAMS_FILE), help="Путь к файлу params.yaml")
+    parser.add_argument("--data", default=str(PROCESSED_DATA_FILE), help="Путь к очищенному CSV")
     args = parser.parse_args(argv)
 
     params = load_params(args.params)

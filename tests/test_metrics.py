@@ -1,4 +1,4 @@
-"""Unit tests for the metric computations."""
+"""Модульные тесты функций расчёта метрик качества модели."""
 
 import numpy as np
 

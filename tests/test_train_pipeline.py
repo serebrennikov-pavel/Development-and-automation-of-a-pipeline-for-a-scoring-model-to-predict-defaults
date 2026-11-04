@@ -1,4 +1,4 @@
-"""Tests for the training components (preprocessor, pipeline, split)."""
+"""Тесты компонентов обучения (препроцессор, пайплайн, стратифицированное разбиение)."""
 
 import numpy as np
 import pandas as pd
@@ -39,7 +39,7 @@ def test_pipeline_fit_and_predict_proba(valid_df):
 
 
 def test_split_data_is_stratified_and_deterministic(valid_df):
-    df = pd.concat([valid_df] * 40, ignore_index=True)  # 2000 rows
+    df = pd.concat([valid_df] * 40, ignore_index=True)  # 2000 строк
     X_train_a, X_test_a, y_train_a, _ = split_data(df, test_size=0.25, random_state=7)
     X_train_b, X_test_b, y_train_b, _ = split_data(df, test_size=0.25, random_state=7)
     assert len(X_test_a) == 500

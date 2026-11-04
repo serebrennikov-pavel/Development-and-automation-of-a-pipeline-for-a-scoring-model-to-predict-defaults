@@ -1,8 +1,8 @@
-"""Project-wide configuration: paths, dataset constants, defaults."""
+"""Общая конфигурация проекта: пути к файлам, константы датасета и параметры по умолчанию."""
 
 from pathlib import Path
 
-# Repository root (this file lives in src/credit_scoring/).
+# Корень репозитория (этот файл расположен в src/credit_scoring/).
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DATA_RAW_DIR = PROJECT_ROOT / "data" / "raw"
@@ -23,7 +23,7 @@ TEST_SIZE = 0.2
 TARGET_COLUMN = "default"
 ID_COLUMN = "ID"
 
-# Raw feature groups of the UCI "Default of Credit Card Clients" dataset.
+# Группы исходных признаков датасета UCI "Default of Credit Card Clients".
 PAY_STATUS_COLUMNS = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
 BILL_AMOUNT_COLUMNS = [f"BILL_AMT{i}" for i in range(1, 7)]
 PAY_AMOUNT_COLUMNS = [f"PAY_AMT{i}" for i in range(1, 7)]

@@ -1,4 +1,4 @@
-"""Unit tests for feature engineering functions."""
+"""Модульные тесты функций конструирования признаков (Feature Engineering)."""
 
 import numpy as np
 import pandas as pd
@@ -79,7 +79,8 @@ def test_payment_ratio_is_finite_and_clipped():
     assert np.isfinite(df.loc[0, "PAY_RATIO_mean"])
     df = add_payment_ratio_features(
         _single_client(
-            **{c: 100 for c in BILL_AMOUNT_COLUMNS}, **{c: 100_000 for c in PAY_AMOUNT_COLUMNS}
+            **{c: 100 for c in BILL_AMOUNT_COLUMNS},
+            **{c: 100_000 for c in PAY_AMOUNT_COLUMNS},
         )
     )
     assert df.loc[0, "PAY_RATIO_mean"] <= 10.0

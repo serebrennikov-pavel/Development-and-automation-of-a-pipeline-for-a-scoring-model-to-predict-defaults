@@ -1,1 +1,1 @@
-"""FastAPI inference service subpackage."""
+"""Подпакет веб-сервиса инференса на базе FastAPI."""

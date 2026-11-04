@@ -1,1 +1,1 @@
-"""Data loading, cleaning and validation subpackage."""
+"""Подпакет загрузки, очистки и валидации данных."""
