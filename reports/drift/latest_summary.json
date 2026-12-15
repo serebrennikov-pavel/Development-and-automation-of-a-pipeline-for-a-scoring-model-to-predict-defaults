@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-15T15:59:10.481330+00:00",
+  "n_reference": 23972,
+  "n_current": 5993,
+  "drift_detected": false,
+  "dataset_drift": false,
+  "share_of_drifted_columns": 0.0,
+  "drifted_columns": [],
+  "feature_psi": {
+    "LIMIT_BAL": 0.0015,
+    "AGE": 0.0009,
+    "PAY_0": 0.0008,
+    "UTILIZATION_mean": 0.0018,
+    "DELINQUENCY_COUNT": 0.0
+  },
+  "score_psi": 0.0034,
+  "thresholds": {
+    "drift_share": 0.3,
+    "psi": 0.25
+  },
+  "html_report": "reports\\drift\\evidently_report.html",
+  "json_report": "reports\\drift\\evidently_report.json",
+  "verdict": "OK (no significant drift)",
+  "performance_decay": false,
+  "performance_current_metrics": {
+    "roc_auc": 0.774283,
+    "precision": 0.445752,
+    "recall": 0.614414,
+    "f1": 0.516667
+  },
+  "performance_baseline_metrics": {
+    "roc_auc": 0.7720557936876519,
+    "precision": 0.4502473886750962,
+    "recall": 0.6176470588235294,
+    "f1": 0.5208267090620032,
+    "best_val_roc_auc": 0.799654,
+    "train_seconds": 10.06
+  },
+  "metrics": {
+    "roc_auc": 0.774283,
+    "precision": 0.445752,
+    "recall": 0.614414,
+    "f1": 0.516667
+  }
+}

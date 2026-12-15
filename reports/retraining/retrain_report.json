@@ -1,0 +1,127 @@
+{
+  "timestamp": "2026-12-15T16:13:43.165533+00:00",
+  "action": "promoted",
+  "trigger": {
+    "should_retrain": true,
+    "reasons": [
+      "forced_by_operator"
+    ],
+    "new_rows": 0,
+    "max_psi": 0.0034
+  },
+  "version": "nn-candidate-20261215161343",
+  "candidate_metrics": {
+    "roc_auc": 0.7650310853684983,
+    "precision": 0.4482564679415073,
+    "recall": 0.6010558069381599,
+    "f1": 0.5135309278350515
+  },
+  "candidate_pytorch_metrics": {
+    "roc_auc": 0.7651654487510751,
+    "precision": 0.4492997198879552,
+    "recall": 0.6048265460030166,
+    "f1": 0.5155898424943748,
+    "best_val_roc_auc": 0.797169,
+    "train_seconds": 3.807
+  },
+  "champion_metrics": {
+    "roc_auc": 0.7720557936876519,
+    "precision": 0.4502473886750962,
+    "recall": 0.6176470588235294,
+    "f1": 0.5208267090620032,
+    "best_val_roc_auc": 0.799654,
+    "train_seconds": 10.06
+  },
+  "promotion": {
+    "promote": true,
+    "reasons": [
+      "candidate meets quality and regression thresholds"
+    ],
+    "candidate_metrics": {
+      "roc_auc": 0.7650310853684983,
+      "precision": 0.4482564679415073,
+      "recall": 0.6010558069381599,
+      "f1": 0.5135309278350515
+    },
+    "champion_metrics": {
+      "roc_auc": 0.7720557936876519,
+      "precision": 0.4502473886750962,
+      "recall": 0.6176470588235294,
+      "f1": 0.5208267090620032,
+      "best_val_roc_auc": 0.799654,
+      "train_seconds": 10.06
+    },
+    "deltas": {
+      "roc_auc": -0.007025,
+      "f1": -0.007296
+    },
+    "thresholds": {
+      "min_roc_auc": 0.7,
+      "max_auc_drop": 0.01,
+      "max_f1_drop": 0.02
+    }
+  },
+  "onnx_validation": {
+    "onnx_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model.onnx",
+    "model_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\nn\\model.pt",
+    "n_samples": 5993,
+    "input_dim": 34,
+    "tolerance": 0.0001,
+    "auc_tolerance": 0.01,
+    "max_abs_diff": 1.7881393432617188e-07,
+    "mean_abs_diff": 2.085708794083795e-08,
+    "class_agreement": 1.0,
+    "auc_diff": 8.079578028841183e-08,
+    "pytorch_metrics": {
+      "roc_auc": 0.7651654487510751,
+      "precision": 0.4492997198879552,
+      "recall": 0.6048265460030166,
+      "f1": 0.5155898424943748
+    },
+    "onnx_metrics": {
+      "roc_auc": 0.7651653679552948,
+      "precision": 0.4492997198879552,
+      "recall": 0.6048265460030166,
+      "f1": 0.5155898424943748
+    },
+    "dynamic_batch_checks": {
+      "batch_1": 2.9802322387695312e-08,
+      "batch_7": 5.960464477539063e-08,
+      "batch_64": 5.960464477539063e-08
+    },
+    "passed": true
+  },
+  "quantization": {
+    "fp32_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model.onnx",
+    "quantized_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model_int8.onnx",
+    "fp32_size_bytes": 56226,
+    "quantized_size_bytes": 22526,
+    "size_reduction_percent": 59.94,
+    "latency_ms_batch64_fp32": 0.096,
+    "latency_ms_batch64_int8": 0.109,
+    "speedup_batch64": 0.884,
+    "metrics_fp32": {
+      "roc_auc": 0.7651653679552948,
+      "precision": 0.4492997198879552,
+      "recall": 0.6048265460030166,
+      "f1": 0.5155898424943748
+    },
+    "metrics_int8": {
+      "roc_auc": 0.7650310853684983,
+      "precision": 0.4482564679415073,
+      "recall": 0.6010558069381599,
+      "f1": 0.5135309278350515
+    },
+    "auc_drop": 0.000134,
+    "max_abs_diff": 0.01830241084098816,
+    "class_agreement": 0.997497079926581,
+    "max_allowed_auc_drop": 0.01,
+    "passed": true
+  },
+  "mlflow_registry": {
+    "registered": true,
+    "name": "credit-scoring-nn",
+    "version": "1"
+  },
+  "candidate_dir": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate"
+}

@@ -50,7 +50,7 @@ def population_stability_index(
     expected = np.asarray(expected, dtype=float)
     actual = np.asarray(actual, dtype=float)
     quantiles = np.unique(np.quantile(expected, np.linspace(0, 1, bins + 1)))
-    if len(quantiles) < 3:  # если эталон почти константный — равномерная сетка корзин
+    if len(quantiles) < 3:  # если эталон почти константный - равномерная сетка корзин
         quantiles = np.linspace(expected.min() - 1, expected.max() + 1, bins + 1)
     quantiles[0], quantiles[-1] = -np.inf, np.inf
     expected_counts = np.histogram(expected, bins=quantiles)[0] / len(expected)

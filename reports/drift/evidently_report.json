@@ -1,0 +1,2055 @@
+{
+  "metrics": [
+    {
+      "id": "15e89f895b482f9b84ba7274ed18a106",
+      "metric_name": "DriftedColumnsCount(drift_share=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:DriftedColumnsCount",
+        "drift_share": 0.5
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "6c0ccf1f213e88b23f481a7feb8d8c35",
+      "metric_name": "ValueDrift(column=ID,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "ID",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.01794177004262027
+    },
+    {
+      "id": "cf96942586bfd116687e35498304c142",
+      "metric_name": "ValueDrift(column=LIMIT_BAL,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "LIMIT_BAL",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.011305395041738803
+    },
+    {
+      "id": "bfbe1917dd522d9cb01b5ac2565fa4e0",
+      "metric_name": "ValueDrift(column=AGE,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "AGE",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.015499721354122921
+    },
+    {
+      "id": "cfdb8f50e8a192582d2e10c953975039",
+      "metric_name": "ValueDrift(column=PAY_0,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_0",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.0222743793519959
+    },
+    {
+      "id": "bfd037ca6dfe7fc2740b9f143d6961cc",
+      "metric_name": "ValueDrift(column=PAY_2,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_2",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.016024175759647968
+    },
+    {
+      "id": "97bfe107e0e1ea8add2152ba8b8a0010",
+      "metric_name": "ValueDrift(column=BILL_AMT1,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT1",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.016503077888278594
+    },
+    {
+      "id": "9d9d63119b32fa12c2100e1522d75fdf",
+      "metric_name": "ValueDrift(column=BILL_AMT2,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT2",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.01341371142921316
+    },
+    {
+      "id": "1d017a6575c765d9e7e0be1f57f90df9",
+      "metric_name": "ValueDrift(column=BILL_AMT3,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT3",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.013026324522869465
+    },
+    {
+      "id": "7b34c887dde53c02ccce7742ca4b2f67",
+      "metric_name": "ValueDrift(column=BILL_AMT4,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT4",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.013522257614648935
+    },
+    {
+      "id": "f4e79016a74b356f58e47450e46a7ef5",
+      "metric_name": "ValueDrift(column=BILL_AMT5,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT5",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.012753742312921262
+    },
+    {
+      "id": "f6131ee11c6453ceca962ce499dd4dec",
+      "metric_name": "ValueDrift(column=BILL_AMT6,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "BILL_AMT6",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.009305247001632657
+    },
+    {
+      "id": "d554aad635ce88163c72342741a0decc",
+      "metric_name": "ValueDrift(column=PAY_AMT1,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT1",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.01246110337048107
+    },
+    {
+      "id": "8c14bcb8faa2ba4ef772db3859e4dedf",
+      "metric_name": "ValueDrift(column=PAY_AMT2,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT2",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.019132730142512672
+    },
+    {
+      "id": "6151110c37e7faf12ae844aaad48aca9",
+      "metric_name": "ValueDrift(column=PAY_AMT3,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT3",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.01476225648561323
+    },
+    {
+      "id": "a5df797f6c6fecaad2df897f39667f66",
+      "metric_name": "ValueDrift(column=PAY_AMT4,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT4",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.021356788685682648
+    },
+    {
+      "id": "de7b9bd085589be0f8a2f40fc6b10ffc",
+      "metric_name": "ValueDrift(column=PAY_AMT5,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT5",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.013292353487564917
+    },
+    {
+      "id": "b266b93f78d5ea9d757cbb1f923a8912",
+      "metric_name": "ValueDrift(column=PAY_AMT6,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_AMT6",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.01759138448165345
+    },
+    {
+      "id": "ed8c4491345e1f24695593301496fd01",
+      "metric_name": "ValueDrift(column=SEX,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "SEX",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.006460468702287332
+    },
+    {
+      "id": "a01621e6a10dada7f737bd9cb96ca42f",
+      "metric_name": "ValueDrift(column=EDUCATION,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "EDUCATION",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.01213346392240247
+    },
+    {
+      "id": "738773944896df17432de95422475bc9",
+      "metric_name": "ValueDrift(column=MARRIAGE,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "MARRIAGE",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.007826931407683676
+    },
+    {
+      "id": "e2da044718c419fc13f74ccb756b06f5",
+      "metric_name": "ValueDrift(column=PAY_3,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_3",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.01903389988382674
+    },
+    {
+      "id": "d8836f2f553c3284e053d2d2d66153a9",
+      "metric_name": "ValueDrift(column=PAY_4,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_4",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.015324677691814398
+    },
+    {
+      "id": "a98c9cbfe3cc201576229f22f865cabb",
+      "metric_name": "ValueDrift(column=PAY_5,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_5",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.012620065297284306
+    },
+    {
+      "id": "4e1dcff07fd86cd82331f4277a4e3373",
+      "metric_name": "ValueDrift(column=PAY_6,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "PAY_6",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.013585205918613738
+    },
+    {
+      "id": "8cf8ab7cd381b761a9dcf1040a6b4124",
+      "metric_name": "ValueDrift(column=default,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "default",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.0
+    },
+    {
+      "id": "00404ffe284d7862baa4095093452630",
+      "metric_name": "RowCount()",
+      "config": {
+        "type": "evidently:metric_v2:RowCount"
+      },
+      "value": 5993.0
+    },
+    {
+      "id": "91e498263b6502661774b15eb39ea154",
+      "metric_name": "ColumnCount()",
+      "config": {
+        "type": "evidently:metric_v2:ColumnCount"
+      },
+      "value": 25.0
+    },
+    {
+      "id": "31b8c78bad2b7108842265cd082d5abf",
+      "metric_name": "ColumnCount(column_type=ColumnType.Numerical)",
+      "config": {
+        "type": "evidently:metric_v2:ColumnCount",
+        "tests": [],
+        "column_type": "ColumnType.Numerical"
+      },
+      "value": 17.0
+    },
+    {
+      "id": "bb154bb9a843cad0d72fa3dc4983394d",
+      "metric_name": "ColumnCount(column_type=ColumnType.Categorical)",
+      "config": {
+        "type": "evidently:metric_v2:ColumnCount",
+        "tests": [],
+        "column_type": "ColumnType.Categorical"
+      },
+      "value": 8.0
+    },
+    {
+      "id": "012cbfb269361272d4773e1a68559396",
+      "metric_name": "ColumnCount(column_type=ColumnType.Datetime)",
+      "config": {
+        "type": "evidently:metric_v2:ColumnCount",
+        "tests": [],
+        "column_type": "ColumnType.Datetime"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "3f5e595e26bc8e120aadf51967bb0355",
+      "metric_name": "ColumnCount(column_type=ColumnType.Text)",
+      "config": {
+        "type": "evidently:metric_v2:ColumnCount",
+        "tests": [],
+        "column_type": "ColumnType.Text"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "ff1caea5e148b287bd5348d4bb40eccf",
+      "metric_name": "DuplicatedRowCount()",
+      "config": {
+        "type": "evidently:metric_v2:DuplicatedRowCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "02fbcbd017b30a0b075d9d5a72ce2a32",
+      "metric_name": "DuplicatedColumnsCount()",
+      "config": {
+        "type": "evidently:metric_v2:DuplicatedColumnsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "4c2efb888b5c5f8afb50895b4b4abcec",
+      "metric_name": "AlmostDuplicatedColumnsCount()",
+      "config": {
+        "type": "evidently:metric_v2:AlmostDuplicatedColumnsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "9e9fa5ec57528fadbf97a35ad5b66838",
+      "metric_name": "AlmostConstantColumnsCount()",
+      "config": {
+        "type": "evidently:metric_v2:AlmostConstantColumnsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "c86e32eba7f3826051b804c0df7a97fe",
+      "metric_name": "EmptyRowsCount()",
+      "config": {
+        "type": "evidently:metric_v2:EmptyRowsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "ce527bc2e35349e7f7a2e047a57f85ca",
+      "metric_name": "EmptyColumnsCount()",
+      "config": {
+        "type": "evidently:metric_v2:EmptyColumnsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "5f958296980b95bddb41264800ab7a93",
+      "metric_name": "ConstantColumnsCount()",
+      "config": {
+        "type": "evidently:metric_v2:ConstantColumnsCount"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "89b8d715e93a15e3acbc483410aff2f4",
+      "metric_name": "DatasetMissingValueCount()",
+      "config": {
+        "type": "evidently:metric_v2:DatasetMissingValueCount"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "bba6266d5a65011bd65e0d014e5986a2",
+      "metric_name": "MissingValueCount(column=SEX)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "SEX"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "8813fc1f9d954b6d5f6aae482672e13f",
+      "metric_name": "UniqueValueCount(column=SEX)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "SEX"
+      },
+      "value": {
+        "counts": {
+          "1": 2332.0,
+          "2": 3661.0
+        },
+        "shares": {
+          "1": 0.38912064074753877,
+          "2": 0.6108793592524612
+        }
+      }
+    },
+    {
+      "id": "734223d55cc2e6022070363a6a40fe34",
+      "metric_name": "MissingValueCount(column=EDUCATION)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "EDUCATION"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "dd8f184c87de30720f96e70e3d42e79a",
+      "metric_name": "UniqueValueCount(column=EDUCATION)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "EDUCATION"
+      },
+      "value": {
+        "counts": {
+          "1": 2090.0,
+          "2": 2769.0,
+          "3": 1044.0,
+          "4": 90.0
+        },
+        "shares": {
+          "1": 0.3487401968963791,
+          "2": 0.46203904555314534,
+          "3": 0.17420323710996163,
+          "4": 0.015017520440513932
+        }
+      }
+    },
+    {
+      "id": "dfae6cd4a9fcaf048fb613e49faf73cd",
+      "metric_name": "MissingValueCount(column=MARRIAGE)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "MARRIAGE"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "5e2f7b470422507ca2a251c3e7d3e453",
+      "metric_name": "UniqueValueCount(column=MARRIAGE)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "MARRIAGE"
+      },
+      "value": {
+        "counts": {
+          "1": 2756.0,
+          "2": 3172.0,
+          "3": 65.0
+        },
+        "shares": {
+          "1": 0.4598698481561822,
+          "2": 0.5292841648590022,
+          "3": 0.010845986984815618
+        }
+      }
+    },
+    {
+      "id": "6d15f16cb27283f94a6f0a7011787772",
+      "metric_name": "MissingValueCount(column=PAY_3)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_3"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "e99d54f88e4352ecfaca5553e0d3f8b1",
+      "metric_name": "UniqueValueCount(column=PAY_3)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "PAY_3"
+      },
+      "value": {
+        "counts": {
+          "0": 3093.0,
+          "1": 1.0,
+          "2": 767.0,
+          "3": 55.0,
+          "4": 10.0,
+          "5": 4.0,
+          "6": 5.0,
+          "7": 11.0,
+          "8": 0.0,
+          "-1": 1209.0,
+          "-2": 838.0
+        },
+        "shares": {
+          "0": 0.5161021191389955,
+          "1": 0.0001668613382279326,
+          "2": 0.1279826464208243,
+          "3": 0.009177373602536293,
+          "4": 0.0016686133822793258,
+          "5": 0.0006674453529117303,
+          "6": 0.0008343066911396629,
+          "7": 0.0018354747205072584,
+          "8": 0.0,
+          "-1": 0.2017353579175705,
+          "-2": 0.1398298014350075
+        }
+      }
+    },
+    {
+      "id": "e0f903401e046dc4750a0cd21eea1dd3",
+      "metric_name": "MissingValueCount(column=PAY_4)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_4"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "f8d3b2dd2fa3998cb64743f826f1c8cd",
+      "metric_name": "UniqueValueCount(column=PAY_4)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "PAY_4"
+      },
+      "value": {
+        "counts": {
+          "0": 3267.0,
+          "1": 0.0,
+          "2": 652.0,
+          "3": 28.0,
+          "4": 12.0,
+          "5": 9.0,
+          "6": 2.0,
+          "7": 14.0,
+          "8": 0.0,
+          "-1": 1123.0,
+          "-2": 886.0
+        },
+        "shares": {
+          "0": 0.5451359919906558,
+          "1": 0.0,
+          "2": 0.10879359252461204,
+          "3": 0.0046721174703821125,
+          "4": 0.002002336058735191,
+          "5": 0.0015017520440513933,
+          "6": 0.0003337226764558652,
+          "7": 0.0023360587351910563,
+          "8": 0.0,
+          "-1": 0.1873852828299683,
+          "-2": 0.14783914566994827
+        }
+      }
+    },
+    {
+      "id": "923d1d801e4179bf2581000f18762f9c",
+      "metric_name": "MissingValueCount(column=PAY_5)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_5"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "abe0f8196248107ad22bc61f4f9800ef",
+      "metric_name": "UniqueValueCount(column=PAY_5)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "PAY_5"
+      },
+      "value": {
+        "counts": {
+          "0": 3374.0,
+          "2": 528.0,
+          "3": 31.0,
+          "4": 22.0,
+          "5": 6.0,
+          "6": 1.0,
+          "7": 14.0,
+          "8": 0.0,
+          "-2": 911.0,
+          "-1": 1106.0
+        },
+        "shares": {
+          "0": 0.5629901551810446,
+          "2": 0.0881027865843484,
+          "3": 0.00517270148506591,
+          "4": 0.0036709494410145167,
+          "5": 0.0010011680293675956,
+          "6": 0.0001668613382279326,
+          "7": 0.0023360587351910563,
+          "8": 0.0,
+          "-2": 0.1520106791256466,
+          "-1": 0.18454864008009345
+        }
+      }
+    },
+    {
+      "id": "b17c7671523341dc5e13f7f26abc7371",
+      "metric_name": "MissingValueCount(column=PAY_6)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_6"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "592ef1f1f89017790e879d277409bc2b",
+      "metric_name": "UniqueValueCount(column=PAY_6)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "PAY_6"
+      },
+      "value": {
+        "counts": {
+          "0": 3259.0,
+          "2": 555.0,
+          "3": 48.0,
+          "4": 13.0,
+          "5": 3.0,
+          "6": 3.0,
+          "7": 11.0,
+          "8": 1.0,
+          "-2": 972.0,
+          "-1": 1128.0
+        },
+        "shares": {
+          "0": 0.5438011012848323,
+          "2": 0.09260804271650258,
+          "3": 0.008009344234940765,
+          "4": 0.0021691973969631237,
+          "5": 0.0005005840146837978,
+          "6": 0.0005005840146837978,
+          "7": 0.0018354747205072584,
+          "8": 0.0001668613382279326,
+          "-2": 0.16218922075755046,
+          "-1": 0.18821958952110796
+        }
+      }
+    },
+    {
+      "id": "c61fce40cfab32f85797ba469c761f7b",
+      "metric_name": "MissingValueCount(column=default)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "default"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "b51838d79114c8d9746e17ead4b5414a",
+      "metric_name": "UniqueValueCount(column=default)",
+      "config": {
+        "type": "evidently:metric_v2:UniqueValueCount",
+        "column": "default"
+      },
+      "value": {
+        "counts": {
+          "0": 4667.0,
+          "1": 1326.0
+        },
+        "shares": {
+          "0": 0.7787418655097614,
+          "1": 0.22125813449023862
+        }
+      }
+    },
+    {
+      "id": "629b1321975586d2ed06376e47f1c4d4",
+      "metric_name": "MissingValueCount(column=ID)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "ID"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "752348d7f25fbe14ce864c7e064bf37f",
+      "metric_name": "MinValue(column=ID)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "ID"
+      },
+      "value": 2.0
+    },
+    {
+      "id": "976d9b3a5a674d50113ad14cc5e752c5",
+      "metric_name": "MaxValue(column=ID)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "ID"
+      },
+      "value": 30000.0
+    },
+    {
+      "id": "7d07259c003a6573a5cf4f32b3403aae",
+      "metric_name": "MeanValue(column=ID)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "ID"
+      },
+      "value": 15102.851993992992
+    },
+    {
+      "id": "5a9354de5f222a552a66f2d7188fd980",
+      "metric_name": "StdValue(column=ID)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "ID"
+      },
+      "value": 8742.050755486482
+    },
+    {
+      "id": "5504303498c5fffccdb7e194a71f5aca",
+      "metric_name": "QuantileValue(column=ID,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "ID",
+        "quantile": 0.25
+      },
+      "value": 7446.0
+    },
+    {
+      "id": "4fb91fd4544348b8a82f1a2e222f1851",
+      "metric_name": "QuantileValue(column=ID,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "ID",
+        "quantile": 0.5
+      },
+      "value": 15097.0
+    },
+    {
+      "id": "7f1b7b498551735087a42e00f87a3009",
+      "metric_name": "QuantileValue(column=ID,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "ID",
+        "quantile": 0.75
+      },
+      "value": 22770.0
+    },
+    {
+      "id": "265238ee0159f7e2ca6965aa300f6b48",
+      "metric_name": "MissingValueCount(column=LIMIT_BAL)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "LIMIT_BAL"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "cd76e68619bd360fe118858326eb8c54",
+      "metric_name": "MinValue(column=LIMIT_BAL)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "LIMIT_BAL"
+      },
+      "value": 10000.0
+    },
+    {
+      "id": "0279cbe49819506cd1a0f19c567b8311",
+      "metric_name": "MaxValue(column=LIMIT_BAL)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "LIMIT_BAL"
+      },
+      "value": 730000.0
+    },
+    {
+      "id": "dcd0294afb90ad06f27efbd83550b538",
+      "metric_name": "MeanValue(column=LIMIT_BAL)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "LIMIT_BAL"
+      },
+      "value": 168119.4727181712
+    },
+    {
+      "id": "22b01ccf7e6a421ba7cf0a13dfba120c",
+      "metric_name": "StdValue(column=LIMIT_BAL)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "LIMIT_BAL"
+      },
+      "value": 129328.85349391436
+    },
+    {
+      "id": "bb245e28d0d45369e4b83d1509292eb5",
+      "metric_name": "QuantileValue(column=LIMIT_BAL,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "LIMIT_BAL",
+        "quantile": 0.25
+      },
+      "value": 50000.0
+    },
+    {
+      "id": "11cb09883f9f79f834c275cdc2621887",
+      "metric_name": "QuantileValue(column=LIMIT_BAL,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "LIMIT_BAL",
+        "quantile": 0.5
+      },
+      "value": 140000.0
+    },
+    {
+      "id": "4f0fa097d596b481be7ec94f10fe30c2",
+      "metric_name": "QuantileValue(column=LIMIT_BAL,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "LIMIT_BAL",
+        "quantile": 0.75
+      },
+      "value": 240000.0
+    },
+    {
+      "id": "77b5a61e1423538eb039805cf7aa9bde",
+      "metric_name": "MissingValueCount(column=AGE)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "AGE"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "cb7c0dd61a8acb4d217280fc00b97c5c",
+      "metric_name": "MinValue(column=AGE)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "AGE"
+      },
+      "value": 21.0
+    },
+    {
+      "id": "d2e1cfcc14a4bb6158c42b453b4638ed",
+      "metric_name": "MaxValue(column=AGE)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "AGE"
+      },
+      "value": 79.0
+    },
+    {
+      "id": "fb47398d0fae2051ab4d7a72ea67e817",
+      "metric_name": "MeanValue(column=AGE)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "AGE"
+      },
+      "value": 35.59085599866511
+    },
+    {
+      "id": "bfe7ad376230853e308fed3f7d0f17ce",
+      "metric_name": "StdValue(column=AGE)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "AGE"
+      },
+      "value": 9.310516138528996
+    },
+    {
+      "id": "68c920dd4bc524d19a3547f3663fa063",
+      "metric_name": "QuantileValue(column=AGE,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "AGE",
+        "quantile": 0.25
+      },
+      "value": 28.0
+    },
+    {
+      "id": "ff6ab6488bd8976a97620d4d76e3f079",
+      "metric_name": "QuantileValue(column=AGE,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "AGE",
+        "quantile": 0.5
+      },
+      "value": 34.0
+    },
+    {
+      "id": "607bec53c29bed2cc69fe8781cc85bad",
+      "metric_name": "QuantileValue(column=AGE,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "AGE",
+        "quantile": 0.75
+      },
+      "value": 42.0
+    },
+    {
+      "id": "137af90d29c8a9261baa3333e993eaeb",
+      "metric_name": "MissingValueCount(column=PAY_0)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_0"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "696d8f21d105a462c84f36af5f4dfc9d",
+      "metric_name": "MinValue(column=PAY_0)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_0"
+      },
+      "value": -2.0
+    },
+    {
+      "id": "69469ace1a721e282b0e67fc06a231b1",
+      "metric_name": "MaxValue(column=PAY_0)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_0"
+      },
+      "value": 8.0
+    },
+    {
+      "id": "dfb62cacdddfbc2d0e8ebc9eb8aa007d",
+      "metric_name": "MeanValue(column=PAY_0)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_0"
+      },
+      "value": -0.03487401968963791
+    },
+    {
+      "id": "0e7dc0ae150e471d44c7cb5b8ee39fa4",
+      "metric_name": "StdValue(column=PAY_0)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_0"
+      },
+      "value": 1.1300388808105981
+    },
+    {
+      "id": "f277a6e281e6ca44ebb5f333362f07c0",
+      "metric_name": "QuantileValue(column=PAY_0,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_0",
+        "quantile": 0.25
+      },
+      "value": -1.0
+    },
+    {
+      "id": "b05330e9b9f051354eeff57a829e4694",
+      "metric_name": "QuantileValue(column=PAY_0,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_0",
+        "quantile": 0.5
+      },
+      "value": 0.0
+    },
+    {
+      "id": "296d6f37c046e0bc97e01e4ff30dbdb5",
+      "metric_name": "QuantileValue(column=PAY_0,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_0",
+        "quantile": 0.75
+      },
+      "value": 0.0
+    },
+    {
+      "id": "e07cee030bc0df38cbf592f99e87bd70",
+      "metric_name": "MissingValueCount(column=PAY_2)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_2"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "3e4b0f12b1fe9019e7e77447fd47bbbe",
+      "metric_name": "MinValue(column=PAY_2)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_2"
+      },
+      "value": -2.0
+    },
+    {
+      "id": "c36272ecdbccbcf6d93383f47516db3e",
+      "metric_name": "MaxValue(column=PAY_2)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_2"
+      },
+      "value": 8.0
+    },
+    {
+      "id": "3f8abd13ed5995a148b73a928731a238",
+      "metric_name": "MeanValue(column=PAY_2)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_2"
+      },
+      "value": -0.1465042549641248
+    },
+    {
+      "id": "bd8df2c9d5dd701db8ac759be75db9cc",
+      "metric_name": "StdValue(column=PAY_2)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_2"
+      },
+      "value": 1.2018683486112114
+    },
+    {
+      "id": "277c73b76cdc2dab9d3880535eb23b58",
+      "metric_name": "QuantileValue(column=PAY_2,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_2",
+        "quantile": 0.25
+      },
+      "value": -1.0
+    },
+    {
+      "id": "ad03f7ef5dd8a0647f26f1a584632754",
+      "metric_name": "QuantileValue(column=PAY_2,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_2",
+        "quantile": 0.5
+      },
+      "value": 0.0
+    },
+    {
+      "id": "1c08a9e68a183a37f67e444b4f4f86c6",
+      "metric_name": "QuantileValue(column=PAY_2,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_2",
+        "quantile": 0.75
+      },
+      "value": 0.0
+    },
+    {
+      "id": "478948162578d7d04287abe5a45aca5a",
+      "metric_name": "MissingValueCount(column=BILL_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT1"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "ec9f177d4053b43863c3d8f856bc2d82",
+      "metric_name": "MinValue(column=BILL_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT1"
+      },
+      "value": -14386.0
+    },
+    {
+      "id": "5ae2ba9f87ed355b5b97430a542f9dcf",
+      "metric_name": "MaxValue(column=BILL_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT1"
+      },
+      "value": 746814.0
+    },
+    {
+      "id": "8888cf164a1834f69964ddc479e3a8f2",
+      "metric_name": "MeanValue(column=BILL_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT1"
+      },
+      "value": 51332.774403470714
+    },
+    {
+      "id": "e3e7e96833983a1d492080e314cad231",
+      "metric_name": "StdValue(column=BILL_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT1"
+      },
+      "value": 75305.75377092937
+    },
+    {
+      "id": "d511759b99e9c98c5ac5c25adbd68769",
+      "metric_name": "QuantileValue(column=BILL_AMT1,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT1",
+        "quantile": 0.25
+      },
+      "value": 3640.0
+    },
+    {
+      "id": "8f9ba25d93519c8839be0745a856273e",
+      "metric_name": "QuantileValue(column=BILL_AMT1,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT1",
+        "quantile": 0.5
+      },
+      "value": 21720.0
+    },
+    {
+      "id": "c03b7a8b6504d2fc3e4060cfa2971f87",
+      "metric_name": "QuantileValue(column=BILL_AMT1,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT1",
+        "quantile": 0.75
+      },
+      "value": 65542.0
+    },
+    {
+      "id": "c44b3f312336719a4e9cd3992af0fb47",
+      "metric_name": "MissingValueCount(column=BILL_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT2"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "0a4855874c7318f45f82fb59c2f2bcdc",
+      "metric_name": "MinValue(column=BILL_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT2"
+      },
+      "value": -67526.0
+    },
+    {
+      "id": "4b40c0b776104119f44686fec35c940f",
+      "metric_name": "MaxValue(column=BILL_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT2"
+      },
+      "value": 743970.0
+    },
+    {
+      "id": "3d390ea028b12d5435ea3d740be93346",
+      "metric_name": "MeanValue(column=BILL_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT2"
+      },
+      "value": 49013.15050892708
+    },
+    {
+      "id": "9d9c426616fcca4e785dbe9fe29a645c",
+      "metric_name": "StdValue(column=BILL_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT2"
+      },
+      "value": 72055.99687059406
+    },
+    {
+      "id": "723cdf0bf4725b223361e4f670da3244",
+      "metric_name": "QuantileValue(column=BILL_AMT2,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT2",
+        "quantile": 0.25
+      },
+      "value": 3058.0
+    },
+    {
+      "id": "53da1a972a37b43870619a0e19843605",
+      "metric_name": "QuantileValue(column=BILL_AMT2,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT2",
+        "quantile": 0.5
+      },
+      "value": 20489.0
+    },
+    {
+      "id": "8444bde942c44deec019fa1d4064abf2",
+      "metric_name": "QuantileValue(column=BILL_AMT2,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT2",
+        "quantile": 0.75
+      },
+      "value": 62931.0
+    },
+    {
+      "id": "d7f75d8fb93c0883f02d17e59d740162",
+      "metric_name": "MissingValueCount(column=BILL_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT3"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "bf54dc3d15eb2d96267973575ed29a8a",
+      "metric_name": "MinValue(column=BILL_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT3"
+      },
+      "value": -46127.0
+    },
+    {
+      "id": "6247ebcdc560c26795a0995b65b15019",
+      "metric_name": "MaxValue(column=BILL_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT3"
+      },
+      "value": 693131.0
+    },
+    {
+      "id": "2fdb5f6d8307fc104e664fb33d58fc5c",
+      "metric_name": "MeanValue(column=BILL_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT3"
+      },
+      "value": 46955.848656766226
+    },
+    {
+      "id": "e3b0bb533d67f8b4e9cfba304fbb5c25",
+      "metric_name": "StdValue(column=BILL_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT3"
+      },
+      "value": 69221.72569091147
+    },
+    {
+      "id": "707b4cba3e00462a18817ab0ec2955ce",
+      "metric_name": "QuantileValue(column=BILL_AMT3,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT3",
+        "quantile": 0.25
+      },
+      "value": 2533.0
+    },
+    {
+      "id": "00e9454814a8d60c6b3e93320e3dbf97",
+      "metric_name": "QuantileValue(column=BILL_AMT3,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT3",
+        "quantile": 0.5
+      },
+      "value": 19605.0
+    },
+    {
+      "id": "915117a5804d05db3a94f2a145313355",
+      "metric_name": "QuantileValue(column=BILL_AMT3,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT3",
+        "quantile": 0.75
+      },
+      "value": 59690.0
+    },
+    {
+      "id": "67ad8b9ca5fa5825ce70b39ccf804d83",
+      "metric_name": "MissingValueCount(column=BILL_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT4"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "8542caa400050c89a598febf50466b83",
+      "metric_name": "MinValue(column=BILL_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT4"
+      },
+      "value": -170000.0
+    },
+    {
+      "id": "2dfbe24a9902634b9e7b7115eca63485",
+      "metric_name": "MaxValue(column=BILL_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT4"
+      },
+      "value": 548020.0
+    },
+    {
+      "id": "981faccb7d2ff3c69283b202adaa66ee",
+      "metric_name": "MeanValue(column=BILL_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT4"
+      },
+      "value": 43052.210245286165
+    },
+    {
+      "id": "76908ae46e3e7e58c14108017c8fca92",
+      "metric_name": "StdValue(column=BILL_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT4"
+      },
+      "value": 64348.871136865855
+    },
+    {
+      "id": "e68dae560f6804730a8c2cc8dd464bd2",
+      "metric_name": "QuantileValue(column=BILL_AMT4,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT4",
+        "quantile": 0.25
+      },
+      "value": 2234.0
+    },
+    {
+      "id": "0015a6db8bf1af12c5f3aeb4fd5cd8cf",
+      "metric_name": "QuantileValue(column=BILL_AMT4,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT4",
+        "quantile": 0.5
+      },
+      "value": 18600.0
+    },
+    {
+      "id": "4fbe97498d851a3395924ea777d0ce60",
+      "metric_name": "QuantileValue(column=BILL_AMT4,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT4",
+        "quantile": 0.75
+      },
+      "value": 53747.0
+    },
+    {
+      "id": "c85f28134746a4f9ab1159f030435c2b",
+      "metric_name": "MissingValueCount(column=BILL_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT5"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "f66d1b85ed28db5294d27e7116592e13",
+      "metric_name": "MinValue(column=BILL_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT5"
+      },
+      "value": -81334.0
+    },
+    {
+      "id": "a3063d0b9cd6909478c54ed4297a888e",
+      "metric_name": "MaxValue(column=BILL_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT5"
+      },
+      "value": 587067.0
+    },
+    {
+      "id": "72f435f19aef7d6a9fa6e7bd8da9ac5d",
+      "metric_name": "MeanValue(column=BILL_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT5"
+      },
+      "value": 40264.57817453696
+    },
+    {
+      "id": "6ed2ce0abc2d30b47dbc101b3a13d07c",
+      "metric_name": "StdValue(column=BILL_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT5"
+      },
+      "value": 61217.10802795527
+    },
+    {
+      "id": "531776db99ec62a9a19e6f975dfcd35e",
+      "metric_name": "QuantileValue(column=BILL_AMT5,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT5",
+        "quantile": 0.25
+      },
+      "value": 1800.0
+    },
+    {
+      "id": "8ea0ecd0543f8cd1c3afa57acf0dc4c7",
+      "metric_name": "QuantileValue(column=BILL_AMT5,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT5",
+        "quantile": 0.5
+      },
+      "value": 17869.0
+    },
+    {
+      "id": "8d5b6ae9e66bf46d2237aec12a310449",
+      "metric_name": "QuantileValue(column=BILL_AMT5,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT5",
+        "quantile": 0.75
+      },
+      "value": 49530.0
+    },
+    {
+      "id": "ba7006b54a4ad96c2ffac901b9cb659d",
+      "metric_name": "MissingValueCount(column=BILL_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "BILL_AMT6"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "893c14b8eb7a6aae5b3217c941925ae9",
+      "metric_name": "MinValue(column=BILL_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "BILL_AMT6"
+      },
+      "value": -94625.0
+    },
+    {
+      "id": "58686327dffeb4591a211b0d41a789d7",
+      "metric_name": "MaxValue(column=BILL_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "BILL_AMT6"
+      },
+      "value": 513798.0
+    },
+    {
+      "id": "5ea2fc50e8d733aaa731fdc59f177508",
+      "metric_name": "MeanValue(column=BILL_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "BILL_AMT6"
+      },
+      "value": 38987.19723010179
+    },
+    {
+      "id": "6335c547de626d5c99214b09bfe281a2",
+      "metric_name": "StdValue(column=BILL_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "BILL_AMT6"
+      },
+      "value": 59566.598131871
+    },
+    {
+      "id": "26f3e4040585d1b553a9d767c6b18969",
+      "metric_name": "QuantileValue(column=BILL_AMT6,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT6",
+        "quantile": 0.25
+      },
+      "value": 1362.0
+    },
+    {
+      "id": "20798e4689cd90b6d056925c206c623c",
+      "metric_name": "QuantileValue(column=BILL_AMT6,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT6",
+        "quantile": 0.5
+      },
+      "value": 17023.0
+    },
+    {
+      "id": "9845fbaec6e96273adc4215a60359216",
+      "metric_name": "QuantileValue(column=BILL_AMT6,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "BILL_AMT6",
+        "quantile": 0.75
+      },
+      "value": 49147.0
+    },
+    {
+      "id": "1abb4c4fafd9d8f2e9418ca2afc08b23",
+      "metric_name": "MissingValueCount(column=PAY_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT1"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "47860fc168cf7979ea093056f103870b",
+      "metric_name": "MinValue(column=PAY_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT1"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "8c773adaf448f0ce1eb751309d1b0ad5",
+      "metric_name": "MaxValue(column=PAY_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT1"
+      },
+      "value": 405016.0
+    },
+    {
+      "id": "ccbb2ac2331e5dd5c1fb12bfdaf2c3dc",
+      "metric_name": "MeanValue(column=PAY_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT1"
+      },
+      "value": 5742.0792591356585
+    },
+    {
+      "id": "58b69d818c61f4f437ea3f3e2b25224c",
+      "metric_name": "StdValue(column=PAY_AMT1)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT1"
+      },
+      "value": 16129.813039797571
+    },
+    {
+      "id": "f6b0a5ccddef293477d74b8b54f6ce18",
+      "metric_name": "QuantileValue(column=PAY_AMT1,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT1",
+        "quantile": 0.25
+      },
+      "value": 997.0
+    },
+    {
+      "id": "f4f1788dc3c7c41def58f947736e3e6e",
+      "metric_name": "QuantileValue(column=PAY_AMT1,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT1",
+        "quantile": 0.5
+      },
+      "value": 2138.0
+    },
+    {
+      "id": "ccd987f9dbe188318da5688fba2d5505",
+      "metric_name": "QuantileValue(column=PAY_AMT1,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT1",
+        "quantile": 0.75
+      },
+      "value": 5006.0
+    },
+    {
+      "id": "24c4162e624a94049a82603d3b03dafd",
+      "metric_name": "MissingValueCount(column=PAY_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT2"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "31633b77ee1c525bb3b71868f716525e",
+      "metric_name": "MinValue(column=PAY_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT2"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "eb4eb78d024cb8e09b509e148d8b5724",
+      "metric_name": "MaxValue(column=PAY_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT2"
+      },
+      "value": 388126.0
+    },
+    {
+      "id": "23151773e238e9c9faad6a88688cfe60",
+      "metric_name": "MeanValue(column=PAY_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT2"
+      },
+      "value": 5905.014016352411
+    },
+    {
+      "id": "2e39a6fada9f5cf0155ab0f990c92d2e",
+      "metric_name": "StdValue(column=PAY_AMT2)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT2"
+      },
+      "value": 18001.187865765278
+    },
+    {
+      "id": "9aeb521c1b935cc4c1f894989ec08e84",
+      "metric_name": "QuantileValue(column=PAY_AMT2,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT2",
+        "quantile": 0.25
+      },
+      "value": 824.0
+    },
+    {
+      "id": "8abccbae0466df3c22aff704878df0d6",
+      "metric_name": "QuantileValue(column=PAY_AMT2,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT2",
+        "quantile": 0.5
+      },
+      "value": 2012.0
+    },
+    {
+      "id": "b6ad6d94217b445710cca38ada044e43",
+      "metric_name": "QuantileValue(column=PAY_AMT2,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT2",
+        "quantile": 0.75
+      },
+      "value": 5000.0
+    },
+    {
+      "id": "39cbc8ed83c1a74f246006a3aaeb4edd",
+      "metric_name": "MissingValueCount(column=PAY_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT3"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "9bd123387ce5d7381f922deaca1edbc6",
+      "metric_name": "MinValue(column=PAY_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT3"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "8efdb0e1ff11562caee7ae9652aa1382",
+      "metric_name": "MaxValue(column=PAY_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT3"
+      },
+      "value": 371718.0
+    },
+    {
+      "id": "2648b677fefbb6f6edf9143acc1184ce",
+      "metric_name": "MeanValue(column=PAY_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT3"
+      },
+      "value": 5261.181044551978
+    },
+    {
+      "id": "cae3a254b28b0c22e6ce59918c976aaf",
+      "metric_name": "StdValue(column=PAY_AMT3)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT3"
+      },
+      "value": 17231.78146548968
+    },
+    {
+      "id": "0c70f1aa179e0091c3ededb55cbb0823",
+      "metric_name": "QuantileValue(column=PAY_AMT3,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT3",
+        "quantile": 0.25
+      },
+      "value": 390.0
+    },
+    {
+      "id": "be5640cc1664a3995863e9b4797795cb",
+      "metric_name": "QuantileValue(column=PAY_AMT3,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT3",
+        "quantile": 0.5
+      },
+      "value": 1800.0
+    },
+    {
+      "id": "bb9c198488aee8fb9dbad1833f9ebb2a",
+      "metric_name": "QuantileValue(column=PAY_AMT3,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT3",
+        "quantile": 0.75
+      },
+      "value": 4587.0
+    },
+    {
+      "id": "388f4f5b878878c9ac3eda55832f0c19",
+      "metric_name": "MissingValueCount(column=PAY_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT4"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "a207c4c1df8ec0ef61c3620a2be48baa",
+      "metric_name": "MinValue(column=PAY_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT4"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "96988f13fc17295cf220e0812ce0929d",
+      "metric_name": "MaxValue(column=PAY_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT4"
+      },
+      "value": 528897.0
+    },
+    {
+      "id": "d15b3eb84c4a6d7b425fe293a250a9d8",
+      "metric_name": "MeanValue(column=PAY_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT4"
+      },
+      "value": 4928.927248456533
+    },
+    {
+      "id": "b59e50b5e5e1f1f045b6aa86f803e1b4",
+      "metric_name": "StdValue(column=PAY_AMT4)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT4"
+      },
+      "value": 18185.776462447317
+    },
+    {
+      "id": "a7bc0c678454c98cbb7a476567fb0e3c",
+      "metric_name": "QuantileValue(column=PAY_AMT4,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT4",
+        "quantile": 0.25
+      },
+      "value": 309.0
+    },
+    {
+      "id": "e03afbf6deccd9b7dbc2019d3aae30a8",
+      "metric_name": "QuantileValue(column=PAY_AMT4,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT4",
+        "quantile": 0.5
+      },
+      "value": 1500.0
+    },
+    {
+      "id": "876d2a3aa315db036247ab4c398eb063",
+      "metric_name": "QuantileValue(column=PAY_AMT4,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT4",
+        "quantile": 0.75
+      },
+      "value": 4000.0
+    },
+    {
+      "id": "538a5e3990b7613389dceb1548c25c71",
+      "metric_name": "MissingValueCount(column=PAY_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT5"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "b7f60ec8666e93f3b6ecff689836d036",
+      "metric_name": "MinValue(column=PAY_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT5"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "a0240331ca4ea333208f549bcd5c537c",
+      "metric_name": "MaxValue(column=PAY_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT5"
+      },
+      "value": 426529.0
+    },
+    {
+      "id": "b64717526ceeaa13f086596761519024",
+      "metric_name": "MeanValue(column=PAY_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT5"
+      },
+      "value": 4856.896212247622
+    },
+    {
+      "id": "f1b2498e362235ae42e901d62f089c22",
+      "metric_name": "StdValue(column=PAY_AMT5)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT5"
+      },
+      "value": 16247.506806907166
+    },
+    {
+      "id": "4fe0eda810e95511702d5bc3b4c5a095",
+      "metric_name": "QuantileValue(column=PAY_AMT5,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT5",
+        "quantile": 0.25
+      },
+      "value": 244.0
+    },
+    {
+      "id": "5221c905b0554850610273076ade6e2b",
+      "metric_name": "QuantileValue(column=PAY_AMT5,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT5",
+        "quantile": 0.5
+      },
+      "value": 1504.0
+    },
+    {
+      "id": "4d45a5b93c42c5e45bf3a41bdde21a0c",
+      "metric_name": "QuantileValue(column=PAY_AMT5,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT5",
+        "quantile": 0.75
+      },
+      "value": 4200.0
+    },
+    {
+      "id": "3c6c9cd0d6617bc0c877f04ac05fed91",
+      "metric_name": "MissingValueCount(column=PAY_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MissingValueCount",
+        "column": "PAY_AMT6"
+      },
+      "value": {
+        "count": 0.0,
+        "share": 0.0
+      }
+    },
+    {
+      "id": "e1386eb4838173fde1f52ce8217fe93e",
+      "metric_name": "MinValue(column=PAY_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MinValue",
+        "column": "PAY_AMT6"
+      },
+      "value": 0.0
+    },
+    {
+      "id": "f672f830c87ec10850bdfb65120e12fb",
+      "metric_name": "MaxValue(column=PAY_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MaxValue",
+        "column": "PAY_AMT6"
+      },
+      "value": 443001.0
+    },
+    {
+      "id": "e654781ca86bf06316462548d45d0c43",
+      "metric_name": "MeanValue(column=PAY_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:MeanValue",
+        "column": "PAY_AMT6"
+      },
+      "value": 5048.012848323044
+    },
+    {
+      "id": "d5cf2634237a1f5ad7225c26b113ca41",
+      "metric_name": "StdValue(column=PAY_AMT6)",
+      "config": {
+        "type": "evidently:metric_v2:StdValue",
+        "column": "PAY_AMT6"
+      },
+      "value": 16038.882397393269
+    },
+    {
+      "id": "116094c1a45f1de8d676d3b4bfa5c929",
+      "metric_name": "QuantileValue(column=PAY_AMT6,quantile=0.25)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT6",
+        "quantile": 0.25
+      },
+      "value": 118.0
+    },
+    {
+      "id": "0f11aa88e4f1a6d901414eafff0fd194",
+      "metric_name": "QuantileValue(column=PAY_AMT6,quantile=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT6",
+        "quantile": 0.5
+      },
+      "value": 1500.0
+    },
+    {
+      "id": "caa0c88c3589097a432140044eef9b39",
+      "metric_name": "QuantileValue(column=PAY_AMT6,quantile=0.75)",
+      "config": {
+        "type": "evidently:metric_v2:QuantileValue",
+        "column": "PAY_AMT6",
+        "quantile": 0.75
+      },
+      "value": 4085.0
+    }
+  ],
+  "tests": []
+}
