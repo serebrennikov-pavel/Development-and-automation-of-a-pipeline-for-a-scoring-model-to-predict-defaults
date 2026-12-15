@@ -1,0 +1,66 @@
+name: Deploy Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Тег образа (commit SHA)"
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: "v1.30.0"
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Apply production overlay
+        env:
+          IMAGE_TAG: ${{ github.event.inputs.image_tag }}
+          REGISTRY_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          cp -r deployment/k8s /tmp/k8s-production
+          sed -i "s|newTag: production|newTag: ${IMAGE_TAG}|g" /tmp/k8s-production/overlays/production/kustomization.yaml
+          sed -i "s|ghcr.io/credit-scoring/|ghcr.io/${REGISTRY_OWNER}/|g" /tmp/k8s-production/overlays/production/kustomization.yaml /tmp/k8s-production/base/kustomization.yaml
+          kubectl apply -k /tmp/k8s-production/overlays/production
+
+      - name: Wait for rollout
+        run: |
+          set -euo pipefail
+          kubectl rollout status deployment/backend -n credit-scoring --timeout=300s
+          kubectl rollout status deployment/frontend -n credit-scoring --timeout=300s
+
+      - name: Smoke test production
+        env:
+          PRODUCTION_URL: ${{ secrets.PRODUCTION_URL }}
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 5 "${PRODUCTION_URL}/health" | grep -q '"status":"ok"'
+          curl -fsS --retry 5 --retry-delay 5 "${PRODUCTION_URL}/api/model-info" | grep -q '"backend"'
+
+      - name: Rollback on failure
+        if: failure()
+        run: |
+          set -euo pipefail
+          kubectl rollout undo deployment/backend -n credit-scoring || true
+          kubectl rollout undo deployment/frontend -n credit-scoring || true
+          kubectl rollout status deployment/backend -n credit-scoring --timeout=180s || true
+          exit 1

@@ -1,0 +1,68 @@
+name: Deploy Staging
+
+on:
+  workflow_run:
+    workflows: [ "Build and Test" ]
+    types: [ completed ]
+    branches: [ main, master ]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy-staging:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: "v1.30.0"
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "${{ secrets.KUBE_CONFIG_STAGING }}" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Apply staging overlay
+        env:
+          IMAGE_TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
+          REGISTRY_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          cp -r deployment/k8s /tmp/k8s-staging
+          sed -i "s|newTag: staging|newTag: ${IMAGE_TAG}|g" /tmp/k8s-staging/overlays/staging/kustomization.yaml
+          sed -i "s|ghcr.io/credit-scoring/|ghcr.io/${REGISTRY_OWNER}/|g" /tmp/k8s-staging/overlays/staging/kustomization.yaml /tmp/k8s-staging/base/kustomization.yaml
+          kubectl apply -k /tmp/k8s-staging/overlays/staging
+
+      - name: Wait for rollout
+        id: rollout
+        run: |
+          set -euo pipefail
+          kubectl rollout status deployment/backend -n credit-scoring --timeout=180s
+          kubectl rollout status deployment/frontend -n credit-scoring --timeout=180s
+
+      - name: Smoke test staging
+        id: smoke
+        env:
+          STAGING_URL: ${{ secrets.STAGING_URL }}
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 5 --retry-delay 5 "${STAGING_URL}/health" | grep -q '"status":"ok"'
+          curl -fsS --retry 5 --retry-delay 5 "${STAGING_URL}/api/model-info" | grep -q '"backend"'
+
+      - name: Rollback on failure
+        if: failure()
+        run: |
+          set -euo pipefail
+          kubectl rollout undo deployment/backend -n credit-scoring || true
+          kubectl rollout undo deployment/frontend -n credit-scoring || true
+          kubectl rollout status deployment/backend -n credit-scoring --timeout=120s || true
+          exit 1

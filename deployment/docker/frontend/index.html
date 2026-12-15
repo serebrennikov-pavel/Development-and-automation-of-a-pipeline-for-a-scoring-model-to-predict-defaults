@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Scoring PD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Кредитный скоринг (PD-модель)</h1>
+    <p id="model-info">Загружаю сведения о модели...</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>Параметры клиента</h2>
+      <form id="score-form">
+        <div class="grid">
+          <label>Кредитный лимит (NT$)<input name="LIMIT_BAL" type="number" step="any" value="200000" required /></label>
+          <label>Возраст<input name="AGE" type="number" step="any" value="34" required /></label>
+          <label>Пол (1 мужской, 2 женский)<input name="SEX" type="number" step="any" value="2" required /></label>
+          <label>Образование (1..4)<input name="EDUCATION" type="number" step="any" value="2" required /></label>
+          <label>Семейное положение (1..3)<input name="MARRIAGE" type="number" step="any" value="1" required /></label>
+          <label>Статус PAY_0<input name="PAY_0" type="number" step="any" value="0" required /></label>
+          <label>Статус PAY_2<input name="PAY_2" type="number" step="any" value="0" required /></label>
+          <label>Статус PAY_3<input name="PAY_3" type="number" step="any" value="0" required /></label>
+          <label>Статус PAY_4<input name="PAY_4" type="number" step="any" value="0" required /></label>
+          <label>Статус PAY_5<input name="PAY_5" type="number" step="any" value="0" required /></label>
+          <label>Статус PAY_6<input name="PAY_6" type="number" step="any" value="0" required /></label>
+          <label>Счёт BILL_AMT1<input name="BILL_AMT1" type="number" step="any" value="50000" required /></label>
+          <label>Счёт BILL_AMT2<input name="BILL_AMT2" type="number" step="any" value="48000" required /></label>
+          <label>Счёт BILL_AMT3<input name="BILL_AMT3" type="number" step="any" value="47000" required /></label>
+          <label>Счёт BILL_AMT4<input name="BILL_AMT4" type="number" step="any" value="46000" required /></label>
+          <label>Счёт BILL_AMT5<input name="BILL_AMT5" type="number" step="any" value="45000" required /></label>
+          <label>Счёт BILL_AMT6<input name="BILL_AMT6" type="number" step="any" value="44000" required /></label>
+          <label>Платёж PAY_AMT1<input name="PAY_AMT1" type="number" step="any" value="5000" required /></label>
+          <label>Платёж PAY_AMT2<input name="PAY_AMT2" type="number" step="any" value="5000" required /></label>
+          <label>Платёж PAY_AMT3<input name="PAY_AMT3" type="number" step="any" value="4000" required /></label>
+          <label>Платёж PAY_AMT4<input name="PAY_AMT4" type="number" step="any" value="4000" required /></label>
+          <label>Платёж PAY_AMT5<input name="PAY_AMT5" type="number" step="any" value="4500" required /></label>
+          <label>Платёж PAY_AMT6<input name="PAY_AMT6" type="number" step="any" value="4500" required /></label>
+        </div>
+        <div class="actions">
+          <button type="submit">Рассчитать вероятность дефолта</button>
+          <button type="button" id="fill-example">Заполнить примером</button>
+        </div>
+      </form>
+    </section>
+    <section class="card result" id="result-card" hidden>
+      <h2>Результат скоринга</h2>
+      <p id="result-probability"></p>
+      <p id="result-decision"></p>
+      <p id="result-meta"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

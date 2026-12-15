@@ -1,0 +1,31 @@
+# Конфигурация Promtail для отправки JSON-логов API в Loki.
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /positions/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: api-file-logs
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: credit-scoring-api
+          __path__: /var/log/credit-scoring/*.log
+    pipeline_stages:
+      - json:
+          expressions:
+            level: level
+            logger: logger
+            message: message
+            path: path
+            status: status
+            model_version: model_version
+      - labels:
+          level:
+          logger:

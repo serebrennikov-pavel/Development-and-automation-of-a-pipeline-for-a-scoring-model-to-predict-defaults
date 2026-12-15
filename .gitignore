@@ -34,3 +34,24 @@ Thumbs.db
 .dvc/config.local
 .dvc/tmp
 .dvc/cache
+
+# Инструменты и временные файлы текущего этапа
+.tools/
+.piptmp/
+.piptmp/
+piptest/
+.tmp/
+.acl-recovery/
+*.log
+.kustomize-*.yaml
+.kustomize-*.err
+.tf-*.json
+.tf-*.err
+.tf-*.log
+
+# Кэш Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+
+# Временные артефакты переобучения
+models/candidate/

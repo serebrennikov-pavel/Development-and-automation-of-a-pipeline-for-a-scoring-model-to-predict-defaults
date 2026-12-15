@@ -1,0 +1,76 @@
+name: Canary Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Тег canary-образа (commit SHA)"
+        required: true
+        type: string
+      weight_percent:
+        description: "Доля трафика на canary в процентах"
+        required: true
+        default: "10"
+        type: string
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: "v1.30.0"
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --user pyyaml
+
+      - name: Deploy canary deployment and VirtualService
+        env:
+          IMAGE_TAG: ${{ github.event.inputs.image_tag }}
+          WEIGHT: ${{ github.event.inputs.weight_percent }}
+          REGISTRY_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          python3 deployment/k8s/scripts/prepare_canary.py --base deployment/k8s/base/backend-deployment.yaml --image "ghcr.io/$REGISTRY_OWNER/credit-scoring-backend:$IMAGE_TAG" --canary-weight "$WEIGHT" --output-deployment /tmp/backend-canary.yaml --output-virtualservice /tmp/canary-virtualservice.yaml
+          kubectl apply -f /tmp/backend-canary.yaml
+          kubectl rollout status deployment/backend-canary -n credit-scoring --timeout=180s
+          kubectl apply -f /tmp/canary-virtualservice.yaml
+
+      - name: Monitor canary metrics
+        env:
+          PROMETHEUS_URL: ${{ secrets.PROMETHEUS_URL }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 6); do
+            error_rate=$(curl -fsS --get "$PROMETHEUS_URL/api/v1/query" --data-urlencode 'query=sum(rate(credit_scoring_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(credit_scoring_http_requests_total[5m])), 1e-9)' | python3 -c "import json,sys; d=json.load(sys.stdin); r=d.get('data',{}).get('result',[]); print(r[0]['value'][1] if r else '0')")
+            echo "Доля ошибок canary: $error_rate"
+            if python3 -c "import sys; sys.exit(0 if float('$error_rate') > 0.05 else 1)"; then
+              echo "Canary показал высокую долю ошибок, выполняю откат"
+              kubectl delete virtualservice credit-scoring-backend -n credit-scoring --ignore-not-found
+              kubectl delete deployment backend-canary -n credit-scoring --ignore-not-found
+              exit 1
+            fi
+            sleep 20
+          done
+
+      - name: Promote canary to production
+        env:
+          IMAGE_TAG: ${{ github.event.inputs.image_tag }}
+          REGISTRY_OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          kubectl set image deployment/backend backend=ghcr.io/$REGISTRY_OWNER/credit-scoring-backend:$IMAGE_TAG -n credit-scoring
+          kubectl rollout status deployment/backend -n credit-scoring --timeout=300s
+          kubectl delete virtualservice credit-scoring-backend -n credit-scoring --ignore-not-found
+          kubectl delete deployment backend-canary -n credit-scoring --ignore-not-found

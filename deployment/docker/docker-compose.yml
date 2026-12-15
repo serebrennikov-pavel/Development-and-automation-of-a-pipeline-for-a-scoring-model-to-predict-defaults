@@ -1,0 +1,144 @@
+# Локальный стек: backend, frontend, Prometheus, Alertmanager, Grafana, Loki, Promtail, node-exporter.
+name: credit-scoring-mlops
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/backend.Dockerfile
+    image: credit-scoring-backend:local
+    container_name: credit-scoring-backend
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_BACKEND: onnx
+      MODEL_PATH: /app/models/onnx/nn_model_int8.onnx
+      PREPROCESSOR_PATH: /app/models/nn/preprocessor.joblib
+      MODEL_METADATA_PATH: /app/models/nn/metadata.json
+      LOG_FILE: /app/logs/api.log
+      LOG_LEVEL: INFO
+    volumes:
+      - api-logs:/app/logs
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/frontend.Dockerfile
+    image: credit-scoring-frontend:local
+    container_name: credit-scoring-frontend
+    ports:
+      - "8081:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: credit-scoring-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../monitoring/alert.rules.yml:/etc/prometheus/alert.rules.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - backend
+      - alertmanager
+      - node-exporter
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    container_name: credit-scoring-alertmanager
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+    ports:
+      - "9093:9093"
+    volumes:
+      - ../monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: credit-scoring-node-exporter
+    command:
+      - "--path.rootfs=/host"
+    pid: host
+    volumes:
+      - "/:/host:ro"
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:2.9.8
+    container_name: credit-scoring-loki
+    command:
+      - "-config.file=/etc/loki/loki-config.yml"
+    ports:
+      - "3100:3100"
+    volumes:
+      - ../monitoring/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:2.9.8
+    container_name: credit-scoring-promtail
+    command:
+      - "-config.file=/etc/promtail/promtail-config.yml"
+    volumes:
+      - ../monitoring/promtail-config.yml:/etc/promtail/promtail-config.yml:ro
+      - api-logs:/var/log/credit-scoring:ro
+      - promtail-positions:/positions
+    depends_on:
+      - loki
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: credit-scoring-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+      - loki
+    networks:
+      - scoring-net
+    restart: unless-stopped
+
+volumes:
+  api-logs:
+  prometheus-data:
+  loki-data:
+  promtail-positions:
+  grafana-data:
+
+networks:
+  scoring-net:
+    driver: bridge

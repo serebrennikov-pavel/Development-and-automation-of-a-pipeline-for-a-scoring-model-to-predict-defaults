@@ -1,0 +1,5 @@
+# Пример переменных для окружения production. Скопируйте в terraform.tfvars и заполните свои значения.
+cloud_id    = "b1gxxxxxxxxxxxxxxxxx"
+folder_id   = "b1gxxxxxxxxxxxxxxxxx"
+bucket_name = "credit-scoring-tfstate-production-unique"
+zone        = "ru-central1-a"

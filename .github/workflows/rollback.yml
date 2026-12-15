@@ -1,0 +1,69 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Окружение: staging или production"
+        required: true
+        type: choice
+        options: [ staging, production ]
+      deployment:
+        description: "Какой Deployment откатить"
+        required: true
+        default: backend
+        type: choice
+        options: [ backend, frontend, all ]
+      revision:
+        description: "Номер ревизии (пусто = предыдущая)"
+        required: false
+        type: string
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: "v1.30.0"
+
+      - name: Configure kubeconfig
+        env:
+          ENV_NAME: ${{ github.event.inputs.environment }}
+          KUBE_STAGING: ${{ secrets.KUBE_CONFIG_STAGING }}
+          KUBE_PRODUCTION: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
+        run: |
+          mkdir -p "$HOME/.kube"
+          if [ "${ENV_NAME}" = "production" ]; then
+            echo "${KUBE_PRODUCTION}" | base64 -d > "$HOME/.kube/config"
+          else
+            echo "${KUBE_STAGING}" | base64 -d > "$HOME/.kube/config"
+          fi
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Rollback deployment
+        env:
+          DEPLOYMENT: ${{ github.event.inputs.deployment }}
+          REVISION: ${{ github.event.inputs.revision }}
+        run: |
+          set -euo pipefail
+          rollback_one() {
+            local name="$1"
+            if [ -n "${REVISION}" ]; then
+              kubectl rollout undo "deployment/${name}" -n credit-scoring --to-revision="${REVISION}"
+            else
+              kubectl rollout undo "deployment/${name}" -n credit-scoring
+            fi
+            kubectl rollout status "deployment/${name}" -n credit-scoring --timeout=180s
+          }
+          if [ "${DEPLOYMENT}" = "all" ]; then
+            rollback_one backend
+            rollback_one frontend
+          else
+            rollback_one "${DEPLOYMENT}"
+          fi

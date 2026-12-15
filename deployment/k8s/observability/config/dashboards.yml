@@ -1,0 +1,12 @@
+# Автоматическая загрузка JSON-дашбордов из папки контейнера.
+apiVersion: 1
+
+providers:
+  - name: credit-scoring
+    orgId: 1
+    folder: Credit Scoring
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

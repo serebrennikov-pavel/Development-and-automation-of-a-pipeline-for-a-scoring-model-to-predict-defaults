@@ -1,0 +1,108 @@
+# Правила алертинга для API скоринга, модели и инфраструктуры.
+groups:
+  - name: credit-scoring-api
+    rules:
+      - alert: CreditScoringServiceDown
+        expr: up{job="credit-scoring-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "Сервис кредитного скоринга недоступен"
+          description: "Prometheus не может собрать метрики с API более 1 минуты."
+          runbook: "docs/runbooks/incidents.md#service-down"
+      - alert: CreditScoringHighErrorRate
+        expr: |
+          sum(rate(credit_scoring_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(credit_scoring_http_requests_total[5m])), 1e-9) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "Высокая доля ошибок 5xx в API"
+          description: "Доля ответов 5xx превышает 5% за последние 5 минут."
+          runbook: "docs/runbooks/incidents.md#high-error-rate"
+      - alert: CreditScoringHighLatencyP99
+        expr: |
+          histogram_quantile(0.99,
+            sum(rate(credit_scoring_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 1.0
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Высокая задержка p99 запросов API"
+          description: "99-й перцентиль длительности HTTP-запроса выше 1 секунды."
+          runbook: "docs/runbooks/incidents.md#high-latency"
+      - alert: CreditScoringInferenceSlow
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(credit_scoring_inference_duration_seconds_bucket[5m])) by (le, backend)
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Медленный инференс модели"
+          description: "95-й перцентиль времени инференса выше 0.5 секунды."
+          runbook: "docs/runbooks/incidents.md#high-latency"
+      - alert: CreditScoringPodCrashLooping
+        expr: increase(kube_pod_container_status_restarts_total{namespace="credit-scoring"}[10m]) > 3
+        for: 5m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "Поды API перезапускаются в цикле"
+          description: "За 10 минут было больше 3 перезапусков контейнера."
+          runbook: "docs/runbooks/incidents.md#pod-crashloop"
+      - alert: CreditScoringHighMemory
+        expr: |
+          sum(container_memory_working_set_bytes{namespace="credit-scoring", container="backend"})
+          /
+          sum(kube_pod_container_resource_limits{namespace="credit-scoring", container="backend", resource="memory"}) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Высокое потребление памяти pod backend"
+          description: "Потребление памяти превышает 85% от лимита."
+          runbook: "docs/runbooks/incidents.md#high-memory"
+  - name: credit-scoring-model
+    rules:
+      - alert: CreditScoringModelDriftDetected
+        expr: credit_scoring_drift_detected{metric="dataset_drift"} == 1
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Обнаружен data drift"
+          description: "Evidently или PSI зафиксировали значительный дрифт входных данных."
+          runbook: "docs/runbooks/incidents.md#model-drift"
+      - alert: CreditScoringModelPerformanceDecay
+        expr: credit_scoring_drift_detected{metric="performance_decay"} == 1
+        for: 10m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "Деградация качества модели"
+          description: "Метрики модели на отложенных метках упали ниже допустимого порога."
+          runbook: "docs/runbooks/incidents.md#model-performance-decay"
+      - alert: CreditScoringFeaturePsiHigh
+        expr: credit_scoring_drift_psi{feature!="score"} > 0.25
+        for: 10m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Высокий PSI по признаку"
+          description: "PSI признака превысил 0.25, рекомендуется переобучение."
+          runbook: "docs/runbooks/incidents.md#model-drift"

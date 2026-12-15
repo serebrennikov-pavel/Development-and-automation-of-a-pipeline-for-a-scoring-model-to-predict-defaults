@@ -1,0 +1,36 @@
+# Конфигурация Prometheus для локального docker-compose стека.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: local-compose
+
+rule_files:
+  - /etc/prometheus/alert.rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+scrape_configs:
+  - job_name: credit-scoring-api
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - backend:8000
+        labels:
+          service: credit-scoring-api
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+  - job_name: alertmanager
+    static_configs:
+      - targets:
+          - alertmanager:9093
+  - job_name: node-exporter
+    static_configs:
+      - targets:
+          - node-exporter:9100

@@ -1,0 +1,41 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+resources:
+  - namespace.yaml
+  - rbac.yaml
+  - prometheus.yaml
+  - alertmanager.yaml
+  - loki.yaml
+  - grafana.yaml
+  - promtail.yaml
+  - node-exporter.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=config/prometheus-k8s.yml
+  - name: prometheus-rules
+    files:
+      - alert.rules.yml=config/alert.rules.yml
+  - name: alertmanager-config
+    files:
+      - alertmanager.yml=config/alertmanager.yml
+  - name: loki-config
+    files:
+      - loki-config.yml=config/loki-config.yml
+  - name: promtail-config
+    files:
+      - promtail-config.yml=config/promtail-k8s.yml
+  - name: grafana-datasources
+    files:
+      - datasources.yml=config/datasources-k8s.yml
+  - name: grafana-dashboards-provider
+    files:
+      - dashboards.yml=config/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - api_overview.json=config/api_overview.json
+      - model_and_drift.json=config/model_and_drift.json
+      - infrastructure.json=config/infrastructure.json

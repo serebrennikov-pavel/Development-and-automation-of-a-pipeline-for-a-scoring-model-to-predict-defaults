@@ -1,0 +1,5 @@
+# Пример переменных для окружения staging. Скопируйте в terraform.tfvars и заполните свои значения.
+cloud_id    = "b1gxxxxxxxxxxxxxxxxx"
+folder_id   = "b1gxxxxxxxxxxxxxxxxx"
+bucket_name = "credit-scoring-tfstate-staging-unique"
+zone        = "ru-central1-a"
