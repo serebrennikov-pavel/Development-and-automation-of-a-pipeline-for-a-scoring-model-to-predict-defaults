@@ -1,0 +1,8 @@
+{
+  "model_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\nn\\model.pt",
+  "onnx_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model.onnx",
+  "input_dim": 34,
+  "opset_version": 17,
+  "size_bytes": 56226,
+  "size_mb": 0.0536
+}

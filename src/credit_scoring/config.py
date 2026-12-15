@@ -34,3 +34,20 @@ RAW_FEATURE_COLUMNS = (
 )
 
 MLFLOW_EXPERIMENT_NAME = "credit-scoring-pd"
+
+# Пути для нейросетевой модели, ONNX-артефактов и отчётов промышленного контура.
+NN_DIR = MODELS_DIR / "nn"
+ONNX_DIR = MODELS_DIR / "onnx"
+NN_MODEL_FILE = NN_DIR / "model.pt"
+NN_PREPROCESSOR_FILE = NN_DIR / "preprocessor.joblib"
+NN_METRICS_FILE = NN_DIR / "metrics.json"
+NN_METADATA_FILE = NN_DIR / "metadata.json"
+ONNX_MODEL_FILE = ONNX_DIR / "nn_model.onnx"
+ONNX_QUANTIZED_MODEL_FILE = ONNX_DIR / "nn_model_int8.onnx"
+ONNX_VALIDATION_REPORT = ONNX_DIR / "validation_report.json"
+ONNX_QUANTIZATION_REPORT = ONNX_DIR / "quantization_report.json"
+BENCHMARK_DIR = REPORTS_DIR / "benchmark"
+DRIFT_DIR = REPORTS_DIR / "drift"
+RETRAINING_DIR = REPORTS_DIR / "retraining"
+MLFLOW_NN_EXPERIMENT_NAME = "credit-scoring-nn"
+MLFLOW_MODEL_NAME = "credit-scoring-nn"

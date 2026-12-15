@@ -1,0 +1,30 @@
+{
+  "onnx_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model.onnx",
+  "model_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\nn\\model.pt",
+  "n_samples": 5993,
+  "input_dim": 34,
+  "tolerance": 0.0001,
+  "auc_tolerance": 0.01,
+  "max_abs_diff": 1.7881393432617188e-07,
+  "mean_abs_diff": 2.085708794083795e-08,
+  "class_agreement": 1.0,
+  "auc_diff": 8.079578028841183e-08,
+  "pytorch_metrics": {
+    "roc_auc": 0.7651654487510751,
+    "precision": 0.4492997198879552,
+    "recall": 0.6048265460030166,
+    "f1": 0.5155898424943748
+  },
+  "onnx_metrics": {
+    "roc_auc": 0.7651653679552948,
+    "precision": 0.4492997198879552,
+    "recall": 0.6048265460030166,
+    "f1": 0.5155898424943748
+  },
+  "dynamic_batch_checks": {
+    "batch_1": 2.9802322387695312e-08,
+    "batch_7": 5.960464477539063e-08,
+    "batch_64": 5.960464477539063e-08
+  },
+  "passed": true
+}

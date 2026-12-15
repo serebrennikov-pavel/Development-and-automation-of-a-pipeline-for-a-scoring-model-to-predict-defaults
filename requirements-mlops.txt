@@ -1,0 +1,13 @@
+# Зависимости промышленного MLOps-контура: нейросеть, ONNX, дрифт, нагрузка и безопасность.
+-r requirements.txt
+
+torch==2.15.0
+onnx==1.23.2
+onnxruntime==1.32.0
+skl2onnx
+evidently==0.7.23
+locust==2.48.0
+prometheus-fastapi-instrumentator==8.1.1
+python-json-logger==4.2.0
+bandit
+pip-audit

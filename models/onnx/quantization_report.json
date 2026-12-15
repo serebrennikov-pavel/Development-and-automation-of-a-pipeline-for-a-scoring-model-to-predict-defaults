@@ -1,0 +1,27 @@
+{
+  "fp32_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model.onnx",
+  "quantized_path": "E:\\PycharmProjects\\Development and automation of a pipeline for a scoring model to predict defaults\\models\\candidate\\onnx\\nn_model_int8.onnx",
+  "fp32_size_bytes": 56226,
+  "quantized_size_bytes": 22526,
+  "size_reduction_percent": 59.94,
+  "latency_ms_batch64_fp32": 0.096,
+  "latency_ms_batch64_int8": 0.109,
+  "speedup_batch64": 0.884,
+  "metrics_fp32": {
+    "roc_auc": 0.7651653679552948,
+    "precision": 0.4492997198879552,
+    "recall": 0.6048265460030166,
+    "f1": 0.5155898424943748
+  },
+  "metrics_int8": {
+    "roc_auc": 0.7650310853684983,
+    "precision": 0.4482564679415073,
+    "recall": 0.6010558069381599,
+    "f1": 0.5135309278350515
+  },
+  "auc_drop": 0.000134,
+  "max_abs_diff": 0.01830241084098816,
+  "class_agreement": 0.997497079926581,
+  "max_allowed_auc_drop": 0.01,
+  "passed": true
+}
