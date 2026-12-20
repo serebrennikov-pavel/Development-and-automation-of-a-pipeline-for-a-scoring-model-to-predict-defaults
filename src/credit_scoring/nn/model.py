@@ -57,7 +57,7 @@ class DefaultRiskMLP(nn.Module):
 
 def load_nn_checkpoint(path, device: str = "cpu") -> DefaultRiskMLP:
     """Я загружаю сохранённый checkpoint нейросети и перевожу модель в режим eval."""
-    checkpoint = torch.load(path, map_location=device, weights_only=False)
+    checkpoint = torch.load(path, map_location=device, weights_only=True)
     config = checkpoint.get("config", {})
     model = DefaultRiskMLP(
         input_dim=config["input_dim"],
