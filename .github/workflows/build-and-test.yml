@@ -96,6 +96,7 @@ jobs:
           context: .
           file: deployment/docker/backend.Dockerfile
           push: true
+          pull: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/credit-scoring-backend:${{ github.sha }}
             ghcr.io/${{ github.repository_owner }}/credit-scoring-backend:latest
@@ -108,6 +109,7 @@ jobs:
           context: .
           file: deployment/docker/frontend.Dockerfile
           push: true
+          pull: true
           tags: |
             ghcr.io/${{ github.repository_owner }}/credit-scoring-frontend:${{ github.sha }}
             ghcr.io/${{ github.repository_owner }}/credit-scoring-frontend:latest

@@ -7,7 +7,10 @@ COPY deployment/docker/frontend ./frontend
 COPY deployment/docker/frontend/build.mjs ./build.mjs
 RUN node build.mjs
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
+USER root
+RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/*
+USER 101
 COPY --from=builder /src/dist /usr/share/nginx/html
 COPY deployment/docker/nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080

@@ -56,6 +56,9 @@ RUN groupadd --gid 10001 appuser && \
 COPY --from=builder /wheels /wheels
 COPY requirements-api.txt /tmp/requirements-api.txt
 RUN pip install --no-cache-dir --no-index --find-links=/wheels -r /tmp/requirements-api.txt && \
+    pip install --no-cache-dir --upgrade "setuptools>=78.1.1" && \
+    find /usr/local/lib/python3.14/site-packages -type d -name sboms -prune -exec rm -rf {} + && \
+    rm -f /usr/local/lib/python3.14/site-packages/pip/_vendor/vendor.txt /usr/local/lib/python3.14/site-packages/pip/_vendor/bom.cdx.json && \
     rm -rf /wheels /tmp/requirements-api.txt
 COPY --chown=appuser:appuser src/ /app/src/
 COPY --from=dvc --chown=appuser:appuser /artifacts/ /app/models/
