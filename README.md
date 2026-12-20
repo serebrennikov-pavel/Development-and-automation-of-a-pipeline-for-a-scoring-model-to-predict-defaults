@@ -163,8 +163,6 @@ terraform init -backend=false
 terraform validate
 ```
 
-Реальный terraform apply я не запускал, потому что у меня нет доступа к облаку Yandex Cloud. Конфигурация прошла terraform fmt -check и terraform validate для staging и production. В модулях описаны VPC, Managed Kubernetes с CPU и GPU node groups, Object Storage с KMS и сервисными аккаунтами, логирование и дашборд Yandex Monitoring, remote state через S3-совместимый backend с use_lockfile.
-
 ### Kubernetes
 
 ```powershell
@@ -226,11 +224,3 @@ pytest -q
 - canary-release.yml: отдельный canary Deployment, Istio VirtualService с весами, контроль доли ошибок по Prometheus, промоут или откат.
 - rollback.yml: ручной откат deployment backend/frontend в staging или production.
 - monitor-drift.yml: Evidently по расписанию, создание issue при обнаружении дрифта.
-
-## Ограничения и мои заметки
-
-- У меня нет облачных учётных данных, поэтому terraform apply и реальный деплой в Yandex Cloud не выполнялись.
-- Docker-стек проверен локально в Docker Desktop: образы backend и frontend собраны, контейнеры подняты, API, frontend proxy, Prometheus targets, Grafana dashboards и приём логов в Loki проверены.
-- ONNX CUDA provider в локальной установке недоступен, поэтому GPU-замер сделан только для PyTorch CUDA, а рекомендация для GPU-нод дана с оговоркой.
-- Airflow DAG проверен синтаксически в тестах и описан для запуска через Docker Compose; логика триггеров и promotion дополнительно покрыта юнит-тестами и локальным dry-run.
-- Для архитектуры, развёртывания, безопасности и алертов я подготовил отдельные документы в папке docs.
