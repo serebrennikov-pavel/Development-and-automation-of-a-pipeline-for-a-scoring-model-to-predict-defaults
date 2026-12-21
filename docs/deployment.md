@@ -76,3 +76,34 @@ kubectl rollout undo deployment/backend -n credit-scoring
 ```
 
 Автоматический откат встроен в deploy-staging.yml и deploy-production.yml: при падении smoke-теста выполняется kubectl rollout undo.
+
+## 8. GitHub Actions: секреты и kubeconfig
+
+Для реального деплоя я добавляю секреты в Settings -> Environments -> staging (и отдельно production):
+
+- `KUBE_CONFIG_STAGING`: kubeconfig кластера staging, закодированный в base64;
+- `STAGING_URL`: публичный URL ingress staging для smoke-теста (например https://staging.example.com);
+- `KUBE_CONFIG_PRODUCTION` и `PRODUCTION_URL`: аналогично для production.
+
+Команды кодирования kubeconfig:
+
+```powershell
+$b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\.kube\config"))
+$b64 | Set-Clipboard
+```
+
+```bash
+base64 -w0 ~/.kube/config
+```
+
+Проверить kubeconfig локально:
+
+```bash
+base64 -d kubeconfig.b64 > ~/.kube/config
+chmod 600 ~/.kube/config
+kubectl config current-context
+kubectl get nodes
+```
+
+Если `KUBE_CONFIG_STAGING` не задан, workflow deploy-staging завершается успешно, пишет предупреждение и пропускает шаги apply, rollout и smoke. Если секрет задан, но содержит некорректный base64 или невалидный kubeconfig, шаг Configure kubeconfig падает с понятной ошибкой до вызова kubectl apply. Для реального деплоя нужен работающий кластер Kubernetes и сетевой доступ к его API endpoint из GitHub Actions.
+

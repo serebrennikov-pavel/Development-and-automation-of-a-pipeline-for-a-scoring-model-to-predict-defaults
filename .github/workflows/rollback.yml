@@ -38,13 +38,29 @@ jobs:
           KUBE_STAGING: ${{ secrets.KUBE_CONFIG_STAGING }}
           KUBE_PRODUCTION: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
         run: |
-          mkdir -p "$HOME/.kube"
+          set -euo pipefail
+          KUBE_B64="${KUBE_STAGING}"
           if [ "${ENV_NAME}" = "production" ]; then
-            echo "${KUBE_PRODUCTION}" | base64 -d > "$HOME/.kube/config"
-          else
-            echo "${KUBE_STAGING}" | base64 -d > "$HOME/.kube/config"
+            KUBE_B64="${KUBE_PRODUCTION}"
+          fi
+          if [ -z "${KUBE_B64}" ]; then
+            echo "Ошибка: секрет kubeconfig для окружения ${ENV_NAME} не задан." >&2
+            exit 1
+          fi
+          mkdir -p "$HOME/.kube"
+          if ! printf '%s' "${KUBE_B64}" | base64 -d > "$HOME/.kube/config" 2>/dev/null; then
+            echo "Ошибка: секрет kubeconfig не является корректным base64." >&2
+            exit 1
           fi
           chmod 600 "$HOME/.kube/config"
+          if [ ! -s "$HOME/.kube/config" ]; then
+            echo "Ошибка: декодированный kubeconfig пустой." >&2
+            exit 1
+          fi
+          if ! kubectl config current-context >/dev/null 2>&1; then
+            echo "Ошибка: kubeconfig не содержит валидного текущего контекста." >&2
+            exit 1
+          fi
 
       - name: Rollback deployment
         env:

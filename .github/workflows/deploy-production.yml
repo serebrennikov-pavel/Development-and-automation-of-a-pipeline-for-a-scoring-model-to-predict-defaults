@@ -26,38 +26,67 @@ jobs:
           version: "v1.30.0"
 
       - name: Configure kubeconfig
+        id: kubeconfig
+        env:
+          KUBE_CONFIG_PRODUCTION_B64: ${{ secrets.KUBE_CONFIG_PRODUCTION }}
         run: |
+          set -euo pipefail
+          if [ -z "${KUBE_CONFIG_PRODUCTION_B64:-}" ]; then
+            echo "Предупреждение: секрет KUBE_CONFIG_PRODUCTION не задан. Реальные шаги деплоя в production пропущены."
+            echo "kubeconfig_ready=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           mkdir -p "$HOME/.kube"
-          echo "${{ secrets.KUBE_CONFIG_PRODUCTION }}" | base64 -d > "$HOME/.kube/config"
+          if ! printf '%s' "${KUBE_CONFIG_PRODUCTION_B64}" | base64 -d > "$HOME/.kube/config" 2>/dev/null; then
+            echo "Ошибка: секрет KUBE_CONFIG_PRODUCTION не является корректным base64." >&2
+            exit 1
+          fi
           chmod 600 "$HOME/.kube/config"
+          if [ ! -s "$HOME/.kube/config" ]; then
+            echo "Ошибка: декодированный kubeconfig пустой." >&2
+            exit 1
+          fi
+          if ! kubectl config current-context >/dev/null 2>&1; then
+            echo "Ошибка: kubeconfig не содержит валидного текущего контекста." >&2
+            exit 1
+          fi
+          echo "kubeconfig_ready=true" >> "${GITHUB_OUTPUT}"
 
       - name: Apply production overlay
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         env:
           IMAGE_TAG: ${{ github.event.inputs.image_tag }}
           REGISTRY_OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
+          rm -rf /tmp/k8s-production
           cp -r deployment/k8s /tmp/k8s-production
           sed -i "s|newTag: production|newTag: ${IMAGE_TAG}|g" /tmp/k8s-production/overlays/production/kustomization.yaml
           sed -i "s|ghcr.io/credit-scoring/|ghcr.io/${REGISTRY_OWNER}/|g" /tmp/k8s-production/overlays/production/kustomization.yaml /tmp/k8s-production/base/kustomization.yaml
           kubectl apply -k /tmp/k8s-production/overlays/production
 
       - name: Wait for rollout
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         run: |
           set -euo pipefail
           kubectl rollout status deployment/backend -n credit-scoring --timeout=300s
           kubectl rollout status deployment/frontend -n credit-scoring --timeout=300s
 
       - name: Smoke test production
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         env:
           PRODUCTION_URL: ${{ secrets.PRODUCTION_URL }}
         run: |
           set -euo pipefail
+          if [ -z "${PRODUCTION_URL:-}" ]; then
+            echo "Ошибка: секрет PRODUCTION_URL не задан, smoke-тест выполнить невозможно." >&2
+            exit 1
+          fi
           curl -fsS --retry 5 --retry-delay 5 "${PRODUCTION_URL}/health" | grep -q '"status":"ok"'
           curl -fsS --retry 5 --retry-delay 5 "${PRODUCTION_URL}/api/model-info" | grep -q '"backend"'
 
       - name: Rollback on failure
-        if: failure()
+        if: failure() && steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         run: |
           set -euo pipefail
           kubectl rollout undo deployment/backend -n credit-scoring || true

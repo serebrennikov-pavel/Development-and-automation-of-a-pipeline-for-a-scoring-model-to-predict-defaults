@@ -26,40 +26,67 @@ jobs:
           version: "v1.30.0"
 
       - name: Configure kubeconfig
+        id: kubeconfig
+        env:
+          KUBE_CONFIG_STAGING_B64: ${{ secrets.KUBE_CONFIG_STAGING }}
         run: |
+          set -euo pipefail
+          if [ -z "${KUBE_CONFIG_STAGING_B64:-}" ]; then
+            echo "Предупреждение: секрет KUBE_CONFIG_STAGING не задан. Реальные шаги деплоя в staging пропущены."
+            echo "kubeconfig_ready=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           mkdir -p "$HOME/.kube"
-          echo "${{ secrets.KUBE_CONFIG_STAGING }}" | base64 -d > "$HOME/.kube/config"
+          if ! printf '%s' "${KUBE_CONFIG_STAGING_B64}" | base64 -d > "$HOME/.kube/config" 2>/dev/null; then
+            echo "Ошибка: секрет KUBE_CONFIG_STAGING не является корректным base64." >&2
+            exit 1
+          fi
           chmod 600 "$HOME/.kube/config"
+          if [ ! -s "$HOME/.kube/config" ]; then
+            echo "Ошибка: декодированный kubeconfig пустой." >&2
+            exit 1
+          fi
+          if ! kubectl config current-context >/dev/null 2>&1; then
+            echo "Ошибка: kubeconfig не содержит валидного текущего контекста." >&2
+            exit 1
+          fi
+          echo "kubeconfig_ready=true" >> "${GITHUB_OUTPUT}"
 
       - name: Apply staging overlay
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         env:
           IMAGE_TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
           REGISTRY_OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
+          rm -rf /tmp/k8s-staging
           cp -r deployment/k8s /tmp/k8s-staging
           sed -i "s|newTag: staging|newTag: ${IMAGE_TAG}|g" /tmp/k8s-staging/overlays/staging/kustomization.yaml
           sed -i "s|ghcr.io/credit-scoring/|ghcr.io/${REGISTRY_OWNER}/|g" /tmp/k8s-staging/overlays/staging/kustomization.yaml /tmp/k8s-staging/base/kustomization.yaml
           kubectl apply -k /tmp/k8s-staging/overlays/staging
 
       - name: Wait for rollout
-        id: rollout
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         run: |
           set -euo pipefail
           kubectl rollout status deployment/backend -n credit-scoring --timeout=180s
           kubectl rollout status deployment/frontend -n credit-scoring --timeout=180s
 
       - name: Smoke test staging
-        id: smoke
+        if: steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         env:
           STAGING_URL: ${{ secrets.STAGING_URL }}
         run: |
           set -euo pipefail
+          if [ -z "${STAGING_URL:-}" ]; then
+            echo "Ошибка: секрет STAGING_URL не задан, smoke-тест выполнить невозможно." >&2
+            exit 1
+          fi
           curl -fsS --retry 5 --retry-delay 5 "${STAGING_URL}/health" | grep -q '"status":"ok"'
           curl -fsS --retry 5 --retry-delay 5 "${STAGING_URL}/api/model-info" | grep -q '"backend"'
 
       - name: Rollback on failure
-        if: failure()
+        if: failure() && steps.kubeconfig.outputs.kubeconfig_ready == 'true'
         run: |
           set -euo pipefail
           kubectl rollout undo deployment/backend -n credit-scoring || true
